@@ -91,7 +91,7 @@ Supabase (free plan) provides PostgreSQL + pgvector, Auth, and Storage. Backend 
 | `GET /api/health` | Checks the database is reachable (also wakes a paused free project before a demo) |
 | `GET /api/me` | Current user and role, or `{ user: null }` for guests |
 | `GET /api/stations` | All stations with center coordinates |
-| `GET /api/stations/:id` | One station and its layouts |
+| `GET /api/stations/:id` | One station |
 | `GET /api/stations/:id/facilities` | Active facilities with current status (7-day window). No distances: the browser adds them with `rankFacilities()` from `src/lib/utils/locator.ts`, so GPS coordinates never reach the server |
 | `GET /api/facilities/:id` | One active facility with current status |
 | `POST /api/reports` | Live report (multipart: `facilityId`, `status`, `note` ≤ 140, `photo` JPEG/PNG/WebP ≤ 5 MB). Login required, 5 per user per hour, awards the first stamp. Returns `201 { report, stampAwarded }` |
@@ -107,7 +107,7 @@ Supabase (free plan) provides PostgreSQL + pgvector, Auth, and Storage. Backend 
 | `DELETE /api/admin/reports/:id`, `DELETE /api/admin/reviews/:id` | Admin **Remove** = soft delete (`removed_at`, `removed_by`); safe to repeat. Removed reports stop counting for the facility status; removed reviews leave public lists and the chatbot search. No restore (SPEC 4.7) |
 | `POST /api/admin/stations`, `POST /api/admin/facilities` | Admin adds a station or facility (new rows are not demo data) |
 | `GET /api/admin/stations/:id/facilities` | Admin: every facility of a station with its status, **inactive ones included** (listed last), so a switched-off facility can be turned back on. Public routes and the chatbot only see active facilities |
-| `GET`, `POST /api/admin/stations/:id/schedules`, `DELETE /api/admin/schedules/:id` | Admin timetable: list (optional `dayType`), add one departure `{ line, direction, dayType, departureTime: "HH:MM" }`, delete one. Bulk changes: `schedules.csv` + `npm run db:seed`. Layout image upload is on hold |
+| `GET`, `POST /api/admin/stations/:id/schedules`, `DELETE /api/admin/schedules/:id` | Admin timetable: list (optional `dayType`), add one departure `{ line, direction, dayType, departureTime: "HH:MM" }`, delete one. Bulk changes: `schedules.csv` + `npm run db:seed`. |
 | `src/lib/rate-limit.ts` | Sliding-window limits stored in `rate_limit_events` (reports now, chat later) |
 | `src/lib/data/` | Server data access (`stations.ts`, `reviews.ts`, signed photo URLs in `photos.ts`), reusable by the chatbot tools |
 | `src/lib/gemini/embeddings.ts` | `embedText(text, 'document' \| 'query')`: 768-d unit vector or `null` (never throws). Also for the `search_reviews` tool |

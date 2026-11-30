@@ -39,8 +39,6 @@ export interface NewFacility {
   level?: string;
   latitude: number;
   longitude: number;
-  layoutX?: number;
-  layoutY?: number;
 }
 
 export interface NewDeparture {
