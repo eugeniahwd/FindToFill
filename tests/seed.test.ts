@@ -70,9 +70,10 @@ describe('committed seed files', () => {
     for (const f of [...facilities, ...schedules]) expect(stationNames.has(f.stationName)).toBe(true);
   });
 
-  it('mark every placeholder row as demo data', () => {
-    expect(stations.every((s) => s.is_demo_data)).toBe(true);
-    expect(facilities.every((f) => f.row.is_demo_data)).toBe(true);
+  // The team confirmed the stations and facilities as the pilot data, so no row is demo data.
+  it('hold no demo rows in stations and facilities', () => {
+    expect(stations.some((s) => s.is_demo_data)).toBe(false);
+    expect(facilities.some((f) => f.row.is_demo_data)).toBe(false);
   });
 
   // schedules.csv is the KAI Commuter timetable (GAPEKA 2026), made by scripts/kai-schedule-to-csv.mjs.
