@@ -8,6 +8,7 @@ import { isMockId } from '@/lib/mock/exampleStations';
 import { FacilityFilter, FilterValue } from '@/components/common/FacilityFilter';
 import { ListSkeleton } from '@/components/common/LoadingSkeleton';
 import { FacilityCard } from '@/components/facility/FacilityCard';
+import { ManggaraiLayout } from '@/components/facility/ManggaraiLayout';
 import { ReportPicker } from '@/components/facility/ReportPicker';
 import { StationCommunity } from '@/components/facility/StationCommunity';
 import { StationLayoutExample } from '@/components/facility/StationLayoutExample';
@@ -115,6 +116,15 @@ export default function FacilitiesPage() {
   const isExample = isMockId(selectedStation.id);
   const isLoaded = loadState === 'ready';
 
+  const body = (
+    <>
+      {isLoaded &&
+        (selectedStation.name === 'Manggarai' ? <ManggaraiLayout /> : <StationLayoutExample facilities={facilities} />)}
+      <FacilityFilter selected={filter} onChange={setFilter} />
+      <div className="flex flex-col gap-3">{renderList()}</div>
+    </>
+  );
+
   return (
     <div className="flex flex-col gap-3 p-4 pb-28">
       <h2 className="text-xl font-bold text-navy">Fasilitas</h2>
@@ -127,13 +137,15 @@ export default function FacilitiesPage() {
         ))}
       </div>
       {isExample ? (
-        <ExampleDataNotice />
+        <>
+          <ExampleDataNotice />
+          {body}
+        </>
       ) : (
-        <StationCommunity key={selectedStation.id} station={selectedStation} facilities={facilities} />
+        <StationCommunity key={selectedStation.id} station={selectedStation} facilities={facilities}>
+          {body}
+        </StationCommunity>
       )}
-      <FacilityFilter selected={filter} onChange={setFilter} />
-      <div className="flex flex-col gap-3">{renderList()}</div>
-      {isLoaded && <StationLayoutExample facilities={facilities} />}
       {isLoaded && !isExample && facilities.length > 0 && <ReportPicker facilities={facilities} />}
     </div>
   );

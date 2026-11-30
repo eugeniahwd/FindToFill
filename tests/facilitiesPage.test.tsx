@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import FacilitiesPage from '@/app/facilities/page';
 import { useLocation } from '@/context/LocationContext';
+import { reviewService } from '@/lib/services/reviewService';
 import { stationService } from '@/lib/services/stationService';
 import type { FacilityWithStatus, Station } from '@/lib/types';
 
@@ -139,5 +140,17 @@ describe('facilities page', () => {
     await screen.findByText('Belum Ada Fasilitas');
     expect(jest.mocked(useLocation)().selectStation).toHaveBeenCalledWith(station);
     window.history.pushState({}, '', '/');
+  });
+
+  it('lists reviews from other passengers below the facilities', async () => {
+    getFacilities.mockResolvedValue([facility('Dispenser', 'water', 10)]);
+    jest.mocked(reviewService.getStationReviews).mockResolvedValueOnce([
+      { id: 'r-1', userId: 'lain', rating: 5, comment: 'Airnya dingin', createdAt: '2026-11-29T00:00:00Z' },
+    ] as never);
+    render(<FacilitiesPage />);
+    const review = await screen.findByText(/Airnya dingin/);
+    const card = screen.getByText('Dispenser');
+    expect(card.compareDocumentPosition(review) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Ubah Ulasan' })).not.toBeInTheDocument();
   });
 });
