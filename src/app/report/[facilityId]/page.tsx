@@ -12,6 +12,7 @@ import {
   Send,
   Droplet,
   Zap,
+  WifiOff,
 } from 'lucide-react';
 import { stationService } from '@/lib/services/stationService';
 import { reportService } from '@/lib/services/reportService';
@@ -22,6 +23,7 @@ import { FacilityWithStatus, ReportStatus } from '@/lib/types';
 import { PhotoUploader } from '@/components/common/PhotoUploader';
 import { ExampleDataNotice } from '@/components/common/ExampleDataNotice';
 import { isMockId } from '@/lib/mock/exampleStations';
+import { EmptyState } from '@/components/common/EmptyState';
 
 interface PageProps {
   params: Promise<{ facilityId: string }>;
@@ -32,7 +34,7 @@ export default function ReportPage({ params }: PageProps) {
   const facilityId = resolvedParams.facilityId;
 
   const router = useRouter();
-  const { user, requireAuth } = useAuth();
+  const { user, isLoading: isCheckingSession, requireAuth } = useAuth();
   const { showToast } = useToast();
 
   const [facility, setFacility] = useState<FacilityWithStatus | null>(null);
@@ -41,9 +43,12 @@ export default function ReportPage({ params }: PageProps) {
   const [note, setNote] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [hasLoadError, setHasLoadError] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
 
   useEffect(() => {
-    // Check authentication
+    // A fresh page load has no user until the session check ends; wait before judging.
+    if (isCheckingSession) return;
     if (!user) {
       requireAuth(`/report/${facilityId}`);
       return;
@@ -51,17 +56,19 @@ export default function ReportPage({ params }: PageProps) {
 
     async function loadFacility() {
       setIsLoading(true);
+      setHasLoadError(false);
       try {
         const fac = await stationService.getFacilityById(facilityId);
         setFacility(fac);
       } catch (err) {
         console.error('Error fetching facility', err);
+        setHasLoadError(true);
       } finally {
         setIsLoading(false);
       }
     }
     loadFacility();
-  }, [facilityId, user, requireAuth]);
+  }, [facilityId, user, isCheckingSession, requireAuth, loadAttempt]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -145,10 +152,37 @@ export default function ReportPage({ params }: PageProps) {
     );
   }
 
-  if (isLoading || !facility) {
+  if (isLoading) {
     return (
       <div className="p-6 text-center text-xs text-slate-500">
         Memuat formulir laporan...
+      </div>
+    );
+  }
+
+  if (hasLoadError) {
+    return (
+      <div className="p-4">
+        <EmptyState
+          icon={WifiOff}
+          title="Gagal Memuat Formulir"
+          message="Periksa koneksi kamu lalu coba lagi."
+          actionLabel="Coba lagi"
+          onAction={() => setLoadAttempt((n) => n + 1)}
+        />
+      </div>
+    );
+  }
+
+  if (!facility) {
+    return (
+      <div className="p-4">
+        <EmptyState
+          title="Fasilitas Tidak Ditemukan"
+          message="Fasilitas ini tidak ada atau sudah tidak aktif."
+          actionLabel="Lihat Fasilitas"
+          onAction={() => router.push('/facilities')}
+        />
       </div>
     );
   }
