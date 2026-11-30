@@ -9,11 +9,11 @@ jest.mock('next/navigation', () => ({
 }));
 
 describe('BottomNav', () => {
-  it('shows Home, Maps, Stamp, and Profile (no Chatbot item)', () => {
+  it('shows Home, Facilities, Stamp, and Profile (no Chatbot item)', () => {
     mockPathname = '/';
     render(<BottomNav />);
     const labels = screen.getAllByRole('link').map((link) => link.textContent);
-    expect(labels).toEqual(['Beranda', 'Peta', 'Stempel', 'Profil']);
+    expect(labels).toEqual(['Beranda', 'Fasilitas', 'Stempel', 'Profil']);
   });
 
   it('marks Stamp active on the community page and links to the stamp tab', () => {
@@ -33,7 +33,7 @@ describe('BottomNav', () => {
 });
 
 describe('ChatbotFab', () => {
-  it.each(['/', '/map', '/profile', '/community', '/stations/xyz', '/report/abc'])(
+  it.each(['/', '/facilities', '/profile', '/community', '/stations/xyz', '/report/abc'])(
     'is shown on %s',
     (path) => {
       mockPathname = path;
