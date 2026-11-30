@@ -192,6 +192,7 @@ function statusOf(outputs: ToolOutputs, facility: FacilityOutput): StatusOutputR
       status: 'unknown',
       last_reported_at: null,
       minutes_ago: null,
+      last_report_text: null,
       active_report_count: 0,
     }
   );
@@ -211,9 +212,9 @@ function place(facility: FacilityOutput): string {
 }
 
 function reportPhrase(row: StatusOutputRow): string {
-  return row.minutes_ago === null
+  return row.last_report_text === null
     ? `belum ada laporan dalam ${REPORT_WINDOW_DAYS} hari terakhir`
-    : `laporan terakhir ${row.minutes_ago} menit lalu`;
+    : `laporan terakhir ${row.last_report_text}`;
 }
 
 /** "berstatus kosong, laporan terakhir 8 menit lalu", or "belum punya laporan dalam 7 hari ...". */

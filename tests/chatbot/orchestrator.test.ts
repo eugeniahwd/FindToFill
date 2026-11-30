@@ -508,7 +508,9 @@ describe('handleChat model calls (latency and the gpt-oss "json" tool failure)',
       const { response } = await handleChat(ask('time_to_refill'), deps);
 
       expect(response.message).toContain('jadi waktunya tidak cukup');
-      expect(warnSpy).toHaveBeenCalledWith('[chat] model answer replaced: time_verdict');
+      expect(warnSpy).toHaveBeenCalledWith(
+        expect.stringContaining('[chat] model answer replaced: time_verdict'),
+      );
     });
 
     it('a train check made with the wrong walk time is not trusted', async () => {

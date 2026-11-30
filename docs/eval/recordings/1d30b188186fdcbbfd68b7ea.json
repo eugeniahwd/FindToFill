@@ -1,13 +1,13 @@
 {
   "toolCalls": [
     {
-      "id": "fc_6afa90c4-4c8c-44e7-9b9c-942b6098f15e",
+      "id": "fc_40691a4e-b7f7-4f9e-b96e-dc62199c2d38",
       "name": "get_facility_status",
       "args": {
         "facility_ids": [
           "fac-manggarai-water-p3",
-          "fac-manggarai-water-exit-a",
-          "fac-manggarai-water-p1"
+          "fac-manggarai-charging-lounge",
+          "fac-manggarai-water-exit-a"
         ]
       }
     }
