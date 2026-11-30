@@ -9,19 +9,19 @@ jest.mock('next/navigation', () => ({
 }));
 
 describe('BottomNav', () => {
-  it('shows Home, Facilities, Stamp, and Profile (no Chatbot item)', () => {
+  it('shows Home, Facilities, Log, and Profile (no Chatbot item)', () => {
     mockPathname = '/';
     render(<BottomNav />);
     const labels = screen.getAllByRole('link').map((link) => link.textContent);
-    expect(labels).toEqual(['Beranda', 'Fasilitas', 'Stempel', 'Profil']);
+    expect(labels).toEqual(['Beranda', 'Fasilitas', 'Log', 'Profil']);
   });
 
-  it('marks Stamp active on the community page and links to the stamp tab', () => {
+  it('marks Log active on the community page', () => {
     mockPathname = '/community';
     render(<BottomNav />);
-    const stamp = screen.getByRole('link', { name: 'Stempel' });
-    expect(stamp).toHaveAttribute('aria-current', 'page');
-    expect(stamp).toHaveAttribute('href', '/community?tab=stamps');
+    const log = screen.getByRole('link', { name: 'Log' });
+    expect(log).toHaveAttribute('aria-current', 'page');
+    expect(log).toHaveAttribute('href', '/community');
     expect(screen.getByRole('link', { name: 'Beranda' })).not.toHaveAttribute('aria-current');
   });
 
@@ -38,7 +38,7 @@ describe('ChatbotFab', () => {
     (path) => {
       mockPathname = path;
       render(<ChatbotFab />);
-      expect(screen.getByRole('link', { name: 'Buka Asisten AI' })).toHaveAttribute('href', '/chatbot');
+      expect(screen.getByRole('link', { name: 'Tanya AI, buka asisten' })).toHaveAttribute('href', '/chatbot');
     },
   );
 
