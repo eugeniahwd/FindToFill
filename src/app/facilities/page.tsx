@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { SearchX, WifiOff } from 'lucide-react';
 import { EmptyState } from '@/components/common/EmptyState';
-import { FilterChips, FilterValue } from '@/components/common/FilterChips';
+import { FacilityFilter, FilterValue } from '@/components/common/FacilityFilter';
 import { ListSkeleton } from '@/components/common/LoadingSkeleton';
 import { FacilityCard } from '@/components/facility/FacilityCard';
 import { StationHeader } from '@/components/layout/StationHeader';
@@ -102,7 +102,7 @@ export default function FacilitiesPage() {
     <div className="flex flex-col gap-3 p-4">
       <h2 className="text-xl font-bold text-navy">Fasilitas</h2>
       <StationHeader />
-      <FilterChips selected={filter} onChange={setFilter} />
+      <FacilityFilter selected={filter} onChange={setFilter} />
       <div className="flex flex-col gap-3">{renderList()}</div>
     </div>
   );
