@@ -212,7 +212,7 @@ describe('ChatbotPage', () => {
 
     await userEvent.click(waterButton());
     expect(await screen.findByText('Asisten sedang tidak tersedia.')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Buka Peta Stasiun' })).toHaveAttribute('href', '/map');
+    expect(screen.getByRole('link', { name: 'Lihat Semua Fasilitas' })).toHaveAttribute('href', '/facilities');
   });
 
   it('disables the buttons and shows the wait time when rate limited', async () => {
