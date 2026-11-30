@@ -9,6 +9,9 @@ import {
   Star,
   Flag,
   PenLine,
+  WifiOff,
+  Droplet,
+  Zap,
 } from 'lucide-react';
 import { stationService } from '@/lib/services/stationService';
 import { reviewService } from '@/lib/services/reviewService';
@@ -24,6 +27,7 @@ import {
 import { FacilityCard } from '@/components/facility/FacilityCard';
 import { ReviewSheet } from '@/components/review/ReviewSheet';
 import { EmptyState } from '@/components/common/EmptyState';
+import { BottomSheet } from '@/components/common/BottomSheet';
 import { FacilityCardSkeleton } from '@/components/common/LoadingSkeleton';
 import type { SubmitReviewResult } from '@/lib/services/reviewService';
 
@@ -47,10 +51,14 @@ export default function StationDetailPage({ params }: PageProps) {
   const [isLoading, setIsLoading] = useState(true);
 
   const [showReviewModal, setShowReviewModal] = useState(false);
+  const [showReportPicker, setShowReportPicker] = useState(false);
+  const [hasLoadError, setHasLoadError] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
 
   useEffect(() => {
     async function loadStationData() {
       setIsLoading(true);
+      setHasLoadError(false);
       try {
         const [st, facs, revs] = await Promise.all([
           stationService.getStationById(stationId),
@@ -68,12 +76,13 @@ export default function StationDetailPage({ params }: PageProps) {
         }
       } catch (err) {
         console.error('Error loading station detail', err);
+        setHasLoadError(true);
       } finally {
         setIsLoading(false);
       }
     }
     loadStationData();
-  }, [stationId, coords, user]);
+  }, [stationId, coords, user, loadAttempt]);
 
   const handleToggleFavorite = async () => {
     if (!requireAuth(`/stations/${stationId}`)) return;
@@ -107,6 +116,20 @@ export default function StationDetailPage({ params }: PageProps) {
       <div className="p-4 flex flex-col gap-4">
         <FacilityCardSkeleton />
         <FacilityCardSkeleton />
+      </div>
+    );
+  }
+
+  if (hasLoadError) {
+    return (
+      <div className="p-4">
+        <EmptyState
+              icon={WifiOff}
+              title="Gagal Memuat Stasiun"
+              message="Periksa koneksi kamu lalu coba lagi."
+              actionLabel="Coba lagi"
+              onAction={() => setLoadAttempt((n) => n + 1)}
+            />
       </div>
     );
   }
@@ -206,16 +229,43 @@ export default function StationDetailPage({ params }: PageProps) {
       <div className="fixed bottom-16 left-0 right-0 z-30 flex justify-center px-4 pointer-events-none">
         <div className="w-full max-w-md pointer-events-auto">
           {facilities[0] && (
-            <a
-              href={`/report/${facilities[0].id}`}
+            <button
+              type="button"
+              onClick={() => setShowReportPicker(true)}
               className="min-touch-target w-full py-3.5 px-4 rounded-2xl bg-[#FFD233] text-[#011638] font-bold text-sm shadow-xl flex items-center justify-center gap-2 hover:bg-[#ffe066] active:scale-98 transition-all border-2 border-white"
             >
               <Flag size={18} className="text-[#9A6700]" />
               <span>Laporkan Kondisi Fasilitas</span>
-            </a>
+            </button>
           )}
         </div>
       </div>
+
+      <BottomSheet
+        isOpen={showReportPicker}
+        onClose={() => setShowReportPicker(false)}
+        title="Pilih Fasilitas"
+        description="Fasilitas mana yang ingin kamu laporkan?"
+      >
+        <div className="flex flex-col gap-2">
+          {facilities.map((fac) => {
+            const Icon = fac.type === 'water' ? Droplet : Zap;
+            return (
+              <a
+                key={fac.id}
+                href={`/report/${fac.id}`}
+                className="min-touch-target p-3 rounded-xl border border-slate-200 flex items-center gap-3 hover:bg-slate-50"
+              >
+                <Icon size={18} className="text-[#00628C] shrink-0" aria-hidden="true" />
+                <span className="min-w-0">
+                  <span className="block text-sm font-bold text-navy">{fac.name}</span>
+                  <span className="block text-xs text-slate-500">{fac.locationDetail || fac.platform}</span>
+                </span>
+              </a>
+            );
+          })}
+        </div>
+      </BottomSheet>
 
       {showReviewModal && (
         <ReviewSheet

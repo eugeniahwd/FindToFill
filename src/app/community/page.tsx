@@ -9,6 +9,7 @@ import {
   Pencil,
   Lock,
   ChevronRight,
+  WifiOff,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/context/ToastContext';
@@ -19,11 +20,14 @@ import { Review, Station, FacilityWithStatus, Stamp } from '@/lib/types';
 import { useLocation } from '@/context/LocationContext';
 import { ReviewSheet } from '@/components/review/ReviewSheet';
 import { EmptyState } from '@/components/common/EmptyState';
+import { BottomSheet } from '@/components/common/BottomSheet';
+import { ListSkeleton } from '@/components/common/LoadingSkeleton';
 import { formatTimeAgo } from '@/lib/utils/status';
 import type { SubmitReviewResult } from '@/lib/services/reviewService';
 
 const COMMUNITY_TABS = ['reviews', 'favorites', 'stamps'] as const;
 type CommunityTab = (typeof COMMUNITY_TABS)[number];
+type LoadState = 'loading' | 'ready' | 'error';
 
 function isCommunityTab(value: string | null): value is CommunityTab {
   return COMMUNITY_TABS.some((tab) => tab === value);
@@ -60,11 +64,20 @@ export default function CommunityPage() {
   // Stamps state
   const [userStamps, setUserStamps] = useState<Stamp[]>([]);
 
+  const [reviewsState, setReviewsState] = useState<LoadState>('loading');
+  const [reviewsAttempt, setReviewsAttempt] = useState(0);
+  // Favorites and stamps load together.
+  const [personalState, setPersonalState] = useState<LoadState>('loading');
+  const [personalAttempt, setPersonalAttempt] = useState(0);
+  const [showStationList, setShowStationList] = useState(false);
+
   useEffect(() => {
     if (!selectedStationId) return;
     // Ignore a slow response for a station chip the user already left.
     let isCurrent = true;
     async function loadReviews() {
+      setReviewsState('loading');
+      setReviews([]);
       try {
         const [revs, facs] = await Promise.all([
           reviewService.getStationReviews(selectedStationId),
@@ -73,18 +86,21 @@ export default function CommunityPage() {
         if (!isCurrent) return;
         setReviews(revs);
         setStationFacilities(facs);
+        setReviewsState('ready');
       } catch (err) {
         console.error('Error loading station reviews', err);
+        if (isCurrent) setReviewsState('error');
       }
     }
     loadReviews();
     return () => {
       isCurrent = false;
     };
-  }, [selectedStationId]);
+  }, [selectedStationId, reviewsAttempt]);
 
   useEffect(() => {
     async function loadData() {
+      setPersonalState('loading');
       try {
         if (user) {
           const [favIds, stamps] = await Promise.all([
@@ -105,13 +121,15 @@ export default function CommunityPage() {
           setFavoriteStationsWithFacs(
             favData.filter(Boolean) as { station: Station; facilities: FacilityWithStatus[] }[]
           );
+          setPersonalState('ready');
         }
       } catch (err) {
         console.error('Error loading community data', err);
+        setPersonalState('error');
       }
     }
     loadData();
-  }, [user]);
+  }, [user, personalAttempt]);
 
   const handleToggleFavorite = async (stationId: string) => {
     if (!requireAuth('/community')) return;
@@ -155,6 +173,22 @@ export default function CommunityPage() {
   const progressPercent = totalPilotStations
     ? Math.round((stampedCount / totalPilotStations) * 100)
     : 0;
+
+  // Shown instead of favorites or stamps until a signed-in user's data is in.
+  const personalPlaceholder =
+    !user || personalState === 'ready' ? null : personalState === 'loading' ? (
+      <div role="status" aria-label="Memuat data kamu">
+        <ListSkeleton count={2} />
+      </div>
+    ) : (
+      <EmptyState
+              icon={WifiOff}
+              title="Gagal Memuat Data Kamu"
+              message="Periksa koneksi kamu lalu coba lagi."
+              actionLabel="Coba lagi"
+              onAction={() => setPersonalAttempt((n) => n + 1)}
+            />
+    );
 
   return (
     <div className="flex-1 flex flex-col p-4 gap-4 pb-16">
@@ -232,6 +266,22 @@ export default function CommunityPage() {
             ))}
           </div>
 
+          {reviewsState === 'loading' && (
+            <div role="status" aria-label="Memuat ulasan">
+              <ListSkeleton count={2} />
+            </div>
+          )}
+          {reviewsState === 'error' && (
+            <EmptyState
+              icon={WifiOff}
+              title="Gagal Memuat Ulasan"
+              message="Periksa koneksi kamu lalu coba lagi."
+              actionLabel="Coba lagi"
+              onAction={() => setReviewsAttempt((n) => n + 1)}
+            />
+          )}
+          {reviewsState === 'ready' && (
+          <>
           {/* Rating Summary Card with CTA */}
           <div className="bg-white p-4 rounded-2xl border border-slate-100 shadow-xs flex items-center justify-between">
             <div>
@@ -320,6 +370,8 @@ export default function CommunityPage() {
               </div>
             ))}
           </div>
+          </>
+          )}
         </div>
       )}
 
@@ -334,6 +386,8 @@ export default function CommunityPage() {
               actionLabel="Masuk Akun"
               onAction={() => requireAuth('/community')}
             />
+          ) : personalPlaceholder ? (
+            personalPlaceholder
           ) : favoriteStationsWithFacs.length > 0 ? (
             favoriteStationsWithFacs.map(({ station, facilities }) => {
               const activeCount = facilities.filter(
@@ -394,14 +448,15 @@ export default function CommunityPage() {
               title="Belum Ada Stasiun Favorit"
               message="Buka halaman stasiun dan ketuk ikon hati untuk menyimpannya di sini."
               actionLabel="Jelajahi Stasiun"
-              onAction={() => setSelectedStationId(stations[0]?.id ?? '')}
+              onAction={() => setShowStationList(true)}
             />
           )}
         </div>
       )}
 
       {/* TAB 3: STAMP MAP */}
-      {activeTab === 'stamps' && (
+      {activeTab === 'stamps' && personalPlaceholder}
+      {activeTab === 'stamps' && !personalPlaceholder && (
         <div className="flex flex-col gap-4">
           {/* Stamp Header & Progress */}
           <div className="bg-white p-5 rounded-3xl border border-slate-100 shadow-xs flex flex-col gap-3">
@@ -492,6 +547,26 @@ export default function CommunityPage() {
           </div>
         </div>
       )}
+
+      <BottomSheet
+        isOpen={showStationList}
+        onClose={() => setShowStationList(false)}
+        title="Jelajahi Stasiun"
+        description="Buka stasiun lalu ketuk ikon hati untuk menyimpannya."
+      >
+        <div className="flex flex-col gap-2">
+          {stations.map((st) => (
+            <a
+              key={st.id}
+              href={`/stations/${st.id}`}
+              className="min-touch-target p-3 rounded-xl border border-slate-200 flex items-center justify-between text-sm font-bold text-navy hover:bg-slate-50"
+            >
+              <span>Stasiun {st.name}</span>
+              <ChevronRight size={16} aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+      </BottomSheet>
 
       {showReviewModal && (
         <ReviewSheet
