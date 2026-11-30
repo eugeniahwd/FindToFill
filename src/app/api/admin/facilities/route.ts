@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic';
 
 /**
  * Admin adds a facility to a station: { stationId, type, name, latitude, longitude, platform?,
- * locationDetail?, level? (default L1), layoutX?, layoutY? (0-100), isActive? }. Returns 201 { facility }.
+ * locationDetail?, level? (default L1), isActive? }. Returns 201 { facility }.
  */
 export async function POST(request: Request) {
   try {

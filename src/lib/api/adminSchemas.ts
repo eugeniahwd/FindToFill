@@ -12,7 +12,6 @@ const optionalText = (max: number) =>
     .max(max)
     .transform((v) => (v === '' ? null : v))
     .nullable();
-const percent = z.number().min(0).max(100).nullable();
 const atLeastOneField = (value: object) => Object.keys(value).length > 0;
 
 export const facilityUpdateSchema = z
@@ -24,8 +23,6 @@ export const facilityUpdateSchema = z
     level: z.string().trim().min(1).max(40),
     latitude: z.number().min(-90).max(90),
     longitude: z.number().min(-180).max(180),
-    layoutX: percent,
-    layoutY: percent,
     isActive: z.boolean(),
   })
   .partial()
@@ -43,8 +40,6 @@ export function toFacilityUpdate(input: FacilityUpdateInput): TableUpdate<'facil
     level: input.level,
     latitude: input.latitude,
     longitude: input.longitude,
-    layout_x: input.layoutX,
-    layout_y: input.layoutY,
     is_active: input.isActive,
   });
 }
@@ -109,8 +104,6 @@ export const facilityCreateSchema = z
     level: z.string().trim().min(1).max(40).default('L1'),
     latitude: z.number().min(-90).max(90),
     longitude: z.number().min(-180).max(180),
-    layoutX: percent.optional(),
-    layoutY: percent.optional(),
     isActive: z.boolean().default(true),
   })
   .strict();
@@ -127,8 +120,6 @@ export function toFacilityInsert(input: FacilityCreateInput): TableInsert<'facil
     level: input.level,
     latitude: input.latitude,
     longitude: input.longitude,
-    layout_x: input.layoutX ?? null,
-    layout_y: input.layoutY ?? null,
     is_active: input.isActive,
   };
 }

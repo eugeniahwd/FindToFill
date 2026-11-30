@@ -148,7 +148,7 @@ export function StationEditSheet({
   );
 }
 
-/** Add a facility to a station. Coordinates start at the station center; layout position is optional. */
+/** Add a facility to a station. Coordinates start at the station center. */
 export function FacilityCreateSheet({
   station,
   onClose,
@@ -166,22 +166,14 @@ export function FacilityCreateSheet({
   const [level, setLevel] = useState('L1');
   const [latitude, setLatitude] = useState(String(station.latitude));
   const [longitude, setLongitude] = useState(String(station.longitude));
-  const [layoutX, setLayoutX] = useState('');
-  const [layoutY, setLayoutY] = useState('');
   const [isSaving, setIsSaving] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const lat = toNumber(latitude);
     const lng = toNumber(longitude);
-    const x = toNumber(layoutX);
-    const y = toNumber(layoutY);
     if (!validCoordinates(lat, lng)) {
       showToast('Isi lintang dan bujur dengan angka.', 'error');
-      return;
-    }
-    if ([x, y].some((v) => v !== undefined && !(Number.isFinite(v) && v >= 0 && v <= 100))) {
-      showToast('Posisi di denah harus angka 0 sampai 100 (persen).', 'error');
       return;
     }
     setIsSaving(true);
@@ -195,8 +187,6 @@ export function FacilityCreateSheet({
         level,
         latitude: lat as number,
         longitude: lng as number,
-        layoutX: x,
-        layoutY: y,
       });
       showToast('Fasilitas ditambahkan.', 'success');
       onCreated();
@@ -249,14 +239,6 @@ export function FacilityCreateSheet({
           </FormField>
           <FormField id="fac-lng" label="Bujur (longitude)">
             <input id="fac-lng" inputMode="decimal" required value={longitude} onChange={(e) => setLongitude(e.target.value)} className={inputClass} />
-          </FormField>
-        </div>
-        <div className="grid grid-cols-2 gap-2">
-          <FormField id="fac-x" label="Posisi denah X (%)" hint="Opsional, 0-100">
-            <input id="fac-x" inputMode="decimal" value={layoutX} onChange={(e) => setLayoutX(e.target.value)} className={inputClass} />
-          </FormField>
-          <FormField id="fac-y" label="Posisi denah Y (%)" hint="Opsional, 0-100">
-            <input id="fac-y" inputMode="decimal" value={layoutY} onChange={(e) => setLayoutY(e.target.value)} className={inputClass} />
           </FormField>
         </div>
         <SubmitButton isSaving={isSaving} label="Simpan Fasilitas" />
