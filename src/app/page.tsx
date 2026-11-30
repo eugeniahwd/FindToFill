@@ -90,7 +90,7 @@ export default function HomePage() {
           <div className="flex flex-col gap-3">
             <FacilityCard facility={selectedFacility} className="border-slate-200" />
             <a
-              href={`/stations/${selectedFacility.stationId}`}
+              href={`/facilities?station=${selectedFacility.stationId}`}
               className="min-touch-target flex items-center justify-center gap-1 rounded-xl border border-slate-200 text-sm font-semibold text-[#00628C] hover:bg-slate-50"
             >
               <span>Lihat detail stasiun</span>

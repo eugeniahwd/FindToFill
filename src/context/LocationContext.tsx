@@ -7,6 +7,7 @@ import React, {
   useEffect,
   useCallback,
   useMemo,
+  useRef,
   ReactNode,
 } from 'react';
 import { WifiOff } from 'lucide-react';
@@ -78,6 +79,8 @@ export const LocationProvider: React.FC<{ children: ReactNode }> = ({ children }
     };
   }, [loadAttempt]);
 
+  const pickedByHand = useRef(false);
+
   const allStations = useMemo(() => withExampleStations(stations), [stations]);
 
   // GPS picks the nearest station here. The chatbot also sends it with each POST /api/chat
@@ -88,7 +91,7 @@ export const LocationProvider: React.FC<{ children: ReactNode }> = ({ children }
       setLocationError(null);
 
       const match = findNearestStation(latitude, longitude, allStations);
-      if (match) {
+      if (match && !pickedByHand.current) {
         setDetectedStation(match.station);
         setSelectedStation(match.station);
         setIsStationPickedManually(false);
@@ -140,6 +143,7 @@ export const LocationProvider: React.FC<{ children: ReactNode }> = ({ children }
   }, [hasStations, requestLocation]);
 
   const selectStation = (station: Station) => {
+    pickedByHand.current = true;
     setSelectedStation(station);
     setIsStationPickedManually(true);
     setShowStationPicker(false);

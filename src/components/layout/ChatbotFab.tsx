@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { MessageSquareText } from 'lucide-react';
 
 /** Pages with their own fixed bottom button need the chatbot button lifted above it. */
-const RAISED_PATH_PREFIXES = ['/stations/'];
+const RAISED_PATH_PREFIXES = ['/facilities'];
 
 function bottomOffset(pathname: string): string {
   if (pathname.startsWith('/report')) return '1rem'; // no bottom nav on the report form
