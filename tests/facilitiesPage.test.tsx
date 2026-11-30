@@ -3,10 +3,17 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import FacilitiesPage from '@/app/facilities/page';
 import { useLocation } from '@/context/LocationContext';
+import { reviewService } from '@/lib/services/reviewService';
 import { stationService } from '@/lib/services/stationService';
 import type { FacilityWithStatus, Station } from '@/lib/types';
 
 jest.mock('@/context/LocationContext', () => ({ useLocation: jest.fn() }));
+jest.mock('@/context/AuthContext', () => ({ useAuth: () => ({ user: null, requireAuth: jest.fn(() => true) }) }));
+jest.mock('@/context/ToastContext', () => ({ useToast: () => ({ showToast: jest.fn() }) }));
+jest.mock('@/lib/services/communityService', () => ({ communityService: {} }));
+jest.mock('@/lib/services/reviewService', () => ({
+  reviewService: { getStationReviews: jest.fn(() => Promise.resolve([])) },
+}));
 jest.mock('@/lib/services/stationService', () => ({
   stationService: { getStationFacilities: jest.fn() },
 }));
@@ -37,6 +44,7 @@ describe('facilities page', () => {
       isLocating: false,
       locationError: null,
       stations: [station],
+      allStations: [station],
       detectedStation: station,
       selectedStation: station,
       selectStation: jest.fn(),
@@ -114,5 +122,35 @@ describe('facilities page', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Filter' }));
     await userEvent.keyboard('{Escape}');
     expect(screen.queryByRole('radio')).not.toBeInTheDocument();
+  });
+
+  it('shows a clearly labelled example layout and asks which facility to report', async () => {
+    getFacilities.mockResolvedValue([facility('Dispenser', 'water', 10), facility('Colokan', 'charging', 20)]);
+    render(<FacilitiesPage />);
+    expect(await screen.findByText(/Contoh, bukan denah asli/)).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Laporkan Kondisi Fasilitas' }));
+    expect(screen.getByRole('link', { name: /Colokan/ })).toHaveAttribute('href', '/report/Colokan');
+  });
+
+  it('selects the station named in the link', async () => {
+    getFacilities.mockResolvedValue([]);
+    window.history.pushState({}, '', '/facilities?station=id-tebet');
+    render(<FacilitiesPage />);
+    await screen.findByText('Belum Ada Fasilitas');
+    expect(jest.mocked(useLocation)().selectStation).toHaveBeenCalledWith(station);
+    window.history.pushState({}, '', '/');
+  });
+
+  it('lists reviews from other passengers below the facilities', async () => {
+    getFacilities.mockResolvedValue([facility('Dispenser', 'water', 10)]);
+    jest.mocked(reviewService.getStationReviews).mockResolvedValueOnce([
+      { id: 'r-1', userId: 'lain', rating: 5, comment: 'Airnya dingin', createdAt: '2026-11-29T00:00:00Z' },
+    ] as never);
+    render(<FacilitiesPage />);
+    const review = await screen.findByText(/Airnya dingin/);
+    const card = screen.getByText('Dispenser');
+    expect(card.compareDocumentPosition(review) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Ubah Ulasan' })).not.toBeInTheDocument();
   });
 });

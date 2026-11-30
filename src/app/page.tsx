@@ -9,7 +9,7 @@ import { BottomSheet } from '@/components/common/BottomSheet';
 import { NextTrainCard } from '@/components/trains/NextTrainCard';
 import { useNow } from '@/components/trains/useNow';
 import { serviceClock } from '@/lib/trains/clock';
-import { mapTrains } from '@/lib/trains/mapTrains';
+import { runningTrains } from '@/lib/trains/allTrains';
 import { useLocation } from '@/context/LocationContext';
 import { stationService } from '@/lib/services/stationService';
 import { FacilityWithStatus } from '@/lib/types';
@@ -20,7 +20,7 @@ type LoadState = 'loading' | 'ready' | 'error';
 const HOME_MAP_ZOOM = 16;
 
 export default function HomePage() {
-  const { stations, selectedStation, selectStation, coords } = useLocation();
+  const { allStations, selectedStation, selectStation, coords } = useLocation();
 
   const [facilities, setFacilities] = useState<FacilityWithStatus[]>([]);
   const [loadState, setLoadState] = useState<LoadState>('loading');
@@ -47,19 +47,19 @@ export default function HomePage() {
 
   const retry = useCallback(() => setLoadAttempt((n) => n + 1), []);
 
-  // Schedule-estimated trains around the selected station, refreshed every few seconds.
+  // Schedule-estimated trains on every line, refreshed every few seconds.
   // The next-train card's "perkiraan dari jadwal KAI" note covers these map trains too.
   const now = useNow();
-  const trains = mapTrains(selectedStation.name, serviceClock(now));
+  const trains = runningTrains(selectedStation.name, serviceClock(now));
 
   return (
     <div className="fixed inset-0 z-0 w-full max-w-md mx-auto map-under-nav">
-      {/* Full-screen map with KRL lines, pilot stations, and facility markers */}
+      {/* Full-screen map with KRL lines, all KRL stations, and facility markers */}
       <MapView
         center={[selectedStation.latitude, selectedStation.longitude]}
         zoom={HOME_MAP_ZOOM}
         facilities={facilities}
-        stations={stations}
+        stations={allStations}
         userCoords={coords}
         onSelectFacility={setSelectedFacility}
         onSelectStation={selectStation}
@@ -90,7 +90,7 @@ export default function HomePage() {
           <div className="flex flex-col gap-3">
             <FacilityCard facility={selectedFacility} className="border-slate-200" />
             <a
-              href={`/stations/${selectedFacility.stationId}`}
+              href={`/facilities?station=${selectedFacility.stationId}`}
               className="min-touch-target flex items-center justify-center gap-1 rounded-xl border border-slate-200 text-sm font-semibold text-[#00628C] hover:bg-slate-50"
             >
               <span>Lihat detail stasiun</span>

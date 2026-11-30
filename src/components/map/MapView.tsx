@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import { FacilityWithStatus, Station } from '@/lib/types';
 import { StatusBadge } from '../common/StatusBadge';
 import { formatDistance } from '@/lib/utils/geo';
+import { stationColor } from '@/lib/mock/exampleStations';
 import type { MapTrain } from '@/lib/trains/mapTrains';
 import 'leaflet/dist/leaflet.css';
 
@@ -197,9 +198,11 @@ const LeafletInnerMap = dynamic(
             {/* Trains placed on the track by schedule (estimates, not live positions) */}
             {trains.map((train) => (
               <Marker key={train.key} position={train.position} icon={trainIcon(train.color, train.heading)} title={`KA ${train.detail.train}`}>
-                <Tooltip permanent direction="right" className="train-tooltip">
-                  <span className="text-[10px] font-bold text-navy">{train.label}</span>
-                </Tooltip>
+                {train.label && (
+                  <Tooltip permanent direction="right" className="train-tooltip">
+                    <span className="text-[10px] font-bold text-navy">{train.label}</span>
+                  </Tooltip>
+                )}
                 <Popup>
                   <div className="flex flex-col gap-0.5 text-xs text-navy">
                     <span className="font-bold">KA {train.detail.train}</span>
@@ -228,8 +231,8 @@ const LeafletInnerMap = dynamic(
               <CircleMarker
                 key={st.id}
                 center={[st.latitude, st.longitude]}
-                radius={12}
-                pathOptions={{ fillColor: '#011638', fillOpacity: 0.15, color: '#011638', weight: 2 }}
+                radius={9}
+                pathOptions={{ fillColor: '#ffffff', fillOpacity: 1, color: stationColor(st.name), weight: 4 }}
                 eventHandlers={{ click: () => onSelectStation?.(st) }}
               >
                 <Tooltip direction="top" offset={[0, -10]}>

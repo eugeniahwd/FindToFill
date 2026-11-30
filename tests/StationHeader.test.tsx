@@ -22,6 +22,7 @@ function mockLocation(overrides: Partial<ReturnType<typeof useLocation>> = {}) {
     isLocating: false,
     locationError: null,
     stations: [station],
+    allStations: [station],
     detectedStation: station,
     selectedStation: station,
     selectStation: jest.fn(),

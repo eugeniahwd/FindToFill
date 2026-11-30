@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { usePathname } from 'next/navigation';
-import { House, List, Stamp, User, type LucideIcon } from 'lucide-react';
+import { House, List, NotebookText, User, type LucideIcon } from 'lucide-react';
 
 interface NavItem {
   label: string;
@@ -15,7 +15,7 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { label: 'Beranda', href: '/', icon: House },
   { label: 'Fasilitas', href: '/facilities', icon: List },
-  { label: 'Stempel', href: '/community?tab=stamps', matchPath: '/community', icon: Stamp },
+  { label: 'Log', href: '/community', icon: NotebookText },
   { label: 'Profil', href: '/profile', icon: User },
 ];
 

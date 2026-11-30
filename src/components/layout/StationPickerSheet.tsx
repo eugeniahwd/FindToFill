@@ -1,51 +1,80 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useLocation } from '@/context/LocationContext';
+import { lineColor } from '@/lib/mock/exampleStations';
+import { KRL_STATION_LINES } from '@/lib/mock/krlStations';
 import { BottomSheet } from '../common/BottomSheet';
 
-/** Bottom sheet listing the pilot stations; opened through setShowStationPicker on any page. */
+/**
+ * Bottom sheet for choosing a station, grouped and colour coded by KRL line; opened through
+ * setShowStationPicker on any page.
+ */
 export const StationPickerSheet: React.FC = () => {
-  const { stations, selectedStation, selectStation, showStationPicker, setShowStationPicker } = useLocation();
+  const { allStations, selectedStation, selectStation, showStationPicker, setShowStationPicker } = useLocation();
+  const [query, setQuery] = useState('');
+
+  const search = query.trim().toLowerCase();
+  const byName = new Map(allStations.map((st) => [st.name, st]));
+  const groups = KRL_STATION_LINES.map(({ lineId, line, stations }) => ({
+    line,
+    color: lineColor(lineId),
+    stations: stations
+      .filter((name) => name.toLowerCase().includes(search))
+      .flatMap((name) => byName.get(name) ?? []),
+  })).filter((group) => group.stations.length > 0);
 
   return (
     <BottomSheet
       isOpen={showStationPicker}
       onClose={() => setShowStationPicker(false)}
       title="Pilih Stasiun KRL"
-      description="Dispenser air dan stasiun pengisian daya saat ini tersedia di stasiun uji coba berikut:"
+      description="Stasiun bertanda Contoh belum punya data fasilitas asli."
     >
-      <div className="flex flex-col gap-2">
-        {stations.map((st) => {
-          const isSelected = selectedStation.id === st.id;
-          return (
-            <button
-              key={st.id}
-              onClick={() => selectStation(st)}
-              className={`min-touch-target w-full text-left p-3.5 rounded-xl border flex items-center justify-between transition-colors ${
-                isSelected
-                  ? 'border-[#011638] bg-[#011638]/5 font-semibold text-navy'
-                  : 'border-slate-100 hover:bg-slate-50 text-slate-800'
-              }`}
-            >
-              <div>
-                <div className="font-bold text-sm text-navy">Stasiun {st.name}</div>
-                <div className="flex items-center gap-1.5 mt-1 flex-wrap">
-                  {st.lines.map((line) => (
-                    <span
-                      key={line}
-                      className="text-[10px] px-2 py-0.5 rounded-md bg-[#C8E6FF] text-[#00628C] font-medium"
-                    >
-                      {line}
-                    </span>
-                  ))}
-                </div>
-              </div>
+      <div className="flex flex-col gap-3">
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          aria-label="Cari stasiun"
+          placeholder="Cari stasiun..."
+          className="min-touch-target w-full px-3 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-[#00628C]"
+        />
 
-              {isSelected && <span className="text-xs font-bold text-[#00628C]">Terpilih</span>}
-            </button>
-          );
-        })}
+        {groups.map(({ line, color, stations }) => (
+          <section key={line} aria-label={line}>
+            <h3 className="flex items-center gap-2 text-xs font-bold text-navy uppercase tracking-wider mb-1.5">
+              <span className="w-3 h-3 rounded-full" style={{ backgroundColor: color }} aria-hidden="true" />
+              {line}
+            </h3>
+            <div className="flex flex-col gap-1.5">
+              {stations.map((st) => {
+                const isSelected = selectedStation.id === st.id;
+                return (
+                  <button
+                    key={st.id}
+                    type="button"
+                    onClick={() => selectStation(st)}
+                    aria-pressed={isSelected}
+                    style={{ borderLeftColor: color }}
+                    className={`min-touch-target w-full text-left px-3 py-2 rounded-lg border border-l-4 flex items-center justify-between gap-2 text-sm text-navy ${
+                      isSelected ? 'bg-[#011638]/5 font-bold border-slate-300' : 'border-slate-100 hover:bg-slate-50'
+                    }`}
+                  >
+                    <span>Stasiun {st.name}</span>
+                    <span className="text-[11px] text-slate-500 shrink-0">
+                      {isSelected ? 'Terpilih' : st.isDemoData && !st.isPilot ? 'Contoh' : ''}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        ))}
+
+        {groups.length === 0 && (
+          <p className="py-4 text-center text-sm text-slate-500">Stasiun tidak ditemukan.</p>
+        )}
       </div>
     </BottomSheet>
   );
