@@ -238,11 +238,11 @@ export default function ChatbotPage() {
               {turn.showMapLink && (
                 <div className="mt-2">
                   <a
-                    href="/map"
+                    href="/facilities"
                     className="min-touch-target px-4 py-2 bg-[#FFD233] text-[#011638] font-bold text-xs rounded-xl shadow-xs inline-flex items-center gap-1.5"
                   >
                     <Compass size={14} aria-hidden="true" />
-                    <span>Buka Peta Stasiun</span>
+                    <span>Lihat Semua Fasilitas</span>
                   </a>
                 </div>
               )}
@@ -332,11 +332,11 @@ const FacilityCard: React.FC<{ card: ChatCard }> = ({ card }) => {
       </div>
 
       <a
-        href="/map"
+        href="/facilities"
         className="min-touch-target py-1.5 px-3 rounded-xl bg-[#00628C] text-white text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-[#004e70]"
       >
         <Navigation size={13} aria-hidden="true" />
-        <span>Petunjuk Arah</span>
+        <span>Lihat Fasilitas</span>
       </a>
     </div>
   );
