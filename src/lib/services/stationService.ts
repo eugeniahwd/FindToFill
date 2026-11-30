@@ -1,6 +1,7 @@
 import { Station, Facility, FacilityWithStatus } from '../types';
 import { withDistances, type Coordinates } from '../utils/locator';
 import { apiRequest, isMissing } from './apiClient';
+import { exampleFacilities, findExampleStation, isMockId } from '../mock/exampleStations';
 
 // Distances are computed here in the browser, so GPS coordinates are never sent to the server.
 
@@ -11,6 +12,7 @@ export const stationService = {
   },
 
   async getStationById(id: string): Promise<Station | null> {
+    if (isMockId(id)) return findExampleStation(id);
     try {
       const { station } = await apiRequest<{ station: Station }>(`/api/stations/${encodeURIComponent(id)}`);
       return station;
@@ -25,6 +27,7 @@ export const stationService = {
     stationId: string,
     userCoords?: Coordinates | null,
   ): Promise<FacilityWithStatus[]> {
+    if (isMockId(stationId)) return withDistances(exampleFacilities(stationId), userCoords ?? null);
     try {
       const { facilities } = await apiRequest<{ facilities: FacilityWithStatus[] }>(
         `/api/stations/${encodeURIComponent(stationId)}/facilities`,
@@ -40,6 +43,10 @@ export const stationService = {
     facilityId: string,
     userCoords?: Coordinates | null,
   ): Promise<FacilityWithStatus | null> {
+    if (isMockId(facilityId)) {
+      const stationId = facilityId.slice(0, facilityId.lastIndexOf('-'));
+      return exampleFacilities(stationId).find((f) => f.id === facilityId) ?? null;
+    }
     try {
       const { facility } = await apiRequest<{ facility: FacilityWithStatus }>(
         `/api/facilities/${encodeURIComponent(facilityId)}`,

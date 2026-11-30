@@ -59,7 +59,7 @@ describe('directionSlides', () => {
     ]);
     expect(directionSlides('Manggarai', weekday(600))).toHaveLength(4);
     expect(directionSlides('Sudirman', weekday(600))).toHaveLength(2);
-    expect(directionSlides('Juanda', weekday(600))).toEqual([]);
+    expect(directionSlides('Stasiun Tanpa Jadwal', weekday(600))).toEqual([]);
   });
 
   it('moving between Cawang and Tebet', () => {

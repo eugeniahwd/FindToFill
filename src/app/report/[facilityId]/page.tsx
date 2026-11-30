@@ -20,6 +20,8 @@ import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/context/ToastContext';
 import { FacilityWithStatus, ReportStatus } from '@/lib/types';
 import { PhotoUploader } from '@/components/common/PhotoUploader';
+import { ExampleDataNotice } from '@/components/common/ExampleDataNotice';
+import { isMockId } from '@/lib/mock/exampleStations';
 
 interface PageProps {
   params: Promise<{ facilityId: string }>;
@@ -134,6 +136,14 @@ export default function ReportPage({ params }: PageProps) {
   ];
 
   const canSubmit = !!selectedStatus && !!photoDataUrl && !isSubmitting;
+
+  if (isMockId(facilityId)) {
+    return (
+      <div className="p-4">
+        <ExampleDataNotice />
+      </div>
+    );
+  }
 
   if (isLoading || !facility) {
     return (

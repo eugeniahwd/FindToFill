@@ -37,6 +37,7 @@ describe('facilities page', () => {
       isLocating: false,
       locationError: null,
       stations: [station],
+      allStations: [station],
       detectedStation: station,
       selectedStation: station,
       selectStation: jest.fn(),

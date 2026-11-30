@@ -27,6 +27,7 @@ function mockLocation(name: string) {
     isLocating: false,
     locationError: null,
     stations: [station(name)],
+    allStations: [station(name)],
     detectedStation: station(name),
     selectedStation: station(name),
     selectStation: jest.fn(),
@@ -62,7 +63,7 @@ describe('home page trains', () => {
   });
 
   it('shows no estimate note for a station without timetable', async () => {
-    mockLocation('Juanda');
+    mockLocation('Stasiun Tanpa Jadwal');
     render(<HomePage />);
     await act(async () => {});
     expect(screen.queryByText(/perkiraan dari jadwal/i)).not.toBeInTheDocument();

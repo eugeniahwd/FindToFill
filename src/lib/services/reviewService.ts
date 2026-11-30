@@ -1,3 +1,4 @@
+import { isMockId } from '../mock/exampleStations';
 import { Review } from '../types';
 import { apiRequest, isMissing } from './apiClient';
 
@@ -12,6 +13,7 @@ export interface SubmitReviewResult {
 export const reviewService = {
   /** Public: the station's reviews, newest first. */
   async getStationReviews(stationId: string): Promise<Review[]> {
+    if (isMockId(stationId)) return [];
     try {
       const { reviews } = await apiRequest<{ reviews: Review[] }>(
         `/api/stations/${encodeURIComponent(stationId)}/reviews`,

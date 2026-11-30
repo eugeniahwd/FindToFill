@@ -3,6 +3,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { SearchX, WifiOff } from 'lucide-react';
 import { EmptyState } from '@/components/common/EmptyState';
+import { ExampleDataNotice } from '@/components/common/ExampleDataNotice';
+import { isMockId } from '@/lib/mock/exampleStations';
 import { FacilityFilter, FilterValue } from '@/components/common/FacilityFilter';
 import { ListSkeleton } from '@/components/common/LoadingSkeleton';
 import { FacilityCard } from '@/components/facility/FacilityCard';
@@ -102,6 +104,7 @@ export default function FacilitiesPage() {
     <div className="flex flex-col gap-3 p-4">
       <h2 className="text-xl font-bold text-navy">Fasilitas</h2>
       <StationHeader />
+      {isMockId(selectedStation.id) && <ExampleDataNotice />}
       <FacilityFilter selected={filter} onChange={setFilter} />
       <div className="flex flex-col gap-3">{renderList()}</div>
     </div>
