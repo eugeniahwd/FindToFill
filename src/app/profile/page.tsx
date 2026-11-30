@@ -13,6 +13,7 @@ import {
   ShieldAlert,
   Clock,
   Flag,
+  WifiOff,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/context/ToastContext';
@@ -30,15 +31,19 @@ export default function ProfilePage() {
 
   const [myReports, setMyReports] = useState<Report[]>([]);
   const [facilitiesMap, setFacilitiesMap] = useState<Record<string, Facility>>({});
+  const [reportsState, setReportsState] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [loadAttempt, setLoadAttempt] = useState(0);
 
   useEffect(() => {
     async function loadUserReports() {
       if (!user) {
         return;
       }
+      setReportsState('loading');
       try {
         const userReports = await reportService.getMyReports();
         setMyReports(userReports);
+        setReportsState('ready');
 
         // Fetch facility details
         const map: Record<string, Facility> = {};
@@ -51,10 +56,12 @@ export default function ProfilePage() {
         setFacilitiesMap(map);
       } catch (err) {
         console.error('Error loading user reports', err);
+        // Only a failed report list is an error; missing facility names are not.
+        setReportsState((state) => (state === 'ready' ? state : 'error'));
       }
     }
     loadUserReports();
-  }, [user]);
+  }, [user, loadAttempt]);
 
   const handleLogout = async () => {
     await logout();
@@ -162,7 +169,19 @@ export default function ProfilePage() {
           Riwayat Laporan Saya (Maks 10 Terakhir)
         </h3>
 
-        {myReports.length > 0 ? (
+        {reportsState === 'loading' ? (
+          <div role="status" className="p-4 text-center text-xs text-slate-500">
+            Memuat riwayat laporan...
+          </div>
+        ) : reportsState === 'error' ? (
+          <EmptyState
+              icon={WifiOff}
+              title="Gagal Memuat Riwayat"
+              message="Periksa koneksi kamu lalu coba lagi."
+              actionLabel="Coba lagi"
+              onAction={() => setLoadAttempt((n) => n + 1)}
+            />
+        ) : myReports.length > 0 ? (
           <div className="flex flex-col gap-2">
             {myReports.map((report) => {
               const fac = facilitiesMap[report.facilityId];
