@@ -132,9 +132,9 @@ async function softDelete(db: Db, table: 'reports' | 'reviews', adminId: string,
     if (readError) throw fromDatabaseError(readError);
     row = existing;
   }
-  if (!row) throw new ApiError(404, 'NOT_FOUND', table === 'reports' ? 'Report not found.' : 'Review not found.');
+  if (!row) throw new ApiError(404, 'NOT_FOUND', table === 'reports' ? 'Laporan tidak ditemukan.' : 'Ulasan tidak ditemukan.');
   // The row exists but RLS silently refused the update (not an admin in the database).
-  if (!row.removed_at || !row.removed_by) throw new ApiError(403, 'FORBIDDEN', 'You are not allowed to do this.');
+  if (!row.removed_at || !row.removed_by) throw new ApiError(403, 'FORBIDDEN', 'Kamu tidak punya izin untuk ini.');
   return { id: row.id, removedAt: row.removed_at, removedBy: row.removed_by };
 }
 

@@ -24,7 +24,7 @@ function LoginContent() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim() || !password.trim()) {
-      showToast('Harap isi email dan password.', 'error');
+      showToast('Isi email dan kata sandi dulu.', 'error');
       return;
     }
 
@@ -39,7 +39,7 @@ function LoginContent() {
       }
       router.push(returnTo);
     } catch {
-      showToast('Gagal memproses autentikasi.', 'error');
+      showToast('Gagal masuk atau mendaftar. Periksa email dan kata sandi.', 'error');
     } finally {
       setIsSubmitting(false);
     }
@@ -47,7 +47,7 @@ function LoginContent() {
 
   const handleGuest = () => {
     continueAsGuest();
-    showToast('Melanjutkan sebagai tamu (mode jelajah).', 'info');
+    showToast('Lanjut sebagai tamu (mode jelajah).', 'info');
     router.push(returnTo);
   };
 
@@ -60,7 +60,7 @@ function LoginContent() {
         showToast('Masuk sebagai Demo Admin.', 'success');
       } else {
         await login('commuter@findtofill.id', 'password');
-        showToast('Masuk sebagai Demo Commuter.', 'success');
+        showToast('Masuk sebagai Demo Penumpang.', 'success');
       }
       router.push(returnTo);
     } finally {
@@ -200,8 +200,8 @@ function LoginContent() {
         {/* Guest access notice */}
         <div className="mt-5 pt-4 border-t border-slate-100 flex flex-col gap-3">
           <p className="text-[11px] text-slate-500 text-center leading-relaxed">
-            Anda dapat melihat peta dan menggunakan chatbot tanpa login. Login
-            dibutuhkan untuk melapor kondisi, menulis ulasan, dan mengumpulkan stamp.
+            Kamu bisa melihat peta dan memakai asisten tanpa masuk akun. Masuk akun
+            dibutuhkan untuk melapor kondisi, menulis ulasan, dan mengumpulkan stempel.
           </p>
 
           <button
@@ -209,7 +209,7 @@ function LoginContent() {
             onClick={handleGuest}
             className="min-touch-target w-full py-2.5 px-4 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold text-xs transition-colors flex items-center justify-center"
           >
-            Lanjut sebagai Tamu (Guest)
+            Lanjut sebagai Tamu
           </button>
         </div>
       </div>
@@ -227,7 +227,7 @@ function LoginContent() {
             className="min-touch-target flex-1 py-1.5 px-2 bg-slate-100 hover:bg-slate-200 rounded-xl text-xs font-semibold text-navy flex items-center justify-center gap-1.5"
           >
             <UserCheck size={14} className="text-[#00628C]" />
-            <span>Demo Commuter</span>
+            <span>Demo Penumpang</span>
           </button>
           <button
             type="button"
@@ -246,7 +246,7 @@ function LoginContent() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="p-8 text-center text-xs">Memuat login...</div>}>
+    <Suspense fallback={<div className="p-8 text-center text-xs">Memuat halaman masuk...</div>}>
       <LoginContent />
     </Suspense>
   );

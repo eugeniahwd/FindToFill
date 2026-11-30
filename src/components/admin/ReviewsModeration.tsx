@@ -83,7 +83,7 @@ export function ReviewsModeration({ stations }: { stations: Station[] }) {
                       className="min-touch-target px-3 py-1.5 rounded-xl bg-red-50 text-[#BA1A1A] text-xs font-bold flex items-center gap-1 hover:bg-red-100"
                     >
                       <Trash2 size={14} aria-hidden="true" />
-                      <span>Remove</span>
+                      <span>Hapus</span>
                     </button>
                   )}
                 </div>
@@ -96,8 +96,8 @@ export function ReviewsModeration({ stations }: { stations: Station[] }) {
       {confirming && (
         <ConfirmSheet
           title="Hapus ulasan ini?"
-          message={`Ulasan untuk ${confirming.facilityName} akan disembunyikan dari publik dan dari chatbot. Penulisnya tidak bisa mengirim ulasan baru untuk fasilitas ini. Aksi ini tercatat atas nama Anda dan tidak bisa dibatalkan.`}
-          confirmLabel="Remove"
+          message={`Ulasan untuk ${confirming.facilityName} akan disembunyikan dari publik dan dari asisten. Penulisnya tidak bisa mengirim ulasan baru untuk fasilitas ini. Aksi ini tercatat atas namamu dan tidak bisa dibatalkan.`}
+          confirmLabel="Hapus"
           onConfirm={() => remove(confirming)}
           onClose={() => setConfirming(null)}
         />

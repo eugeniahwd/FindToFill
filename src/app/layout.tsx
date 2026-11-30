@@ -15,7 +15,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: 'FindToFill - Find it. Fill it.',
   description:
-    'Temukan dispenser air minum dan charging station aktif di stasiun KRL Commuter Line Jabodetabek.',
+    'Temukan dispenser air minum dan tempat isi daya yang aktif di stasiun KRL Commuter Line Jabodetabek.',
 };
 
 export default function RootLayout({

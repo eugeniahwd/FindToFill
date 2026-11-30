@@ -19,22 +19,22 @@ export const FilterChips: React.FC<FilterChipsProps> = ({
   const options: { id: FilterValue; label: string; icon: React.ReactNode }[] = [
     {
       id: 'all',
-      label: 'All',
+      label: 'Semua',
       icon: <Sparkles size={16} aria-hidden="true" />,
     },
     {
       id: 'water',
-      label: 'Water Refill',
+      label: 'Air Minum',
       icon: <Droplet size={16} className="text-[#00628C]" aria-hidden="true" />,
     },
     {
       id: 'charging',
-      label: 'Charging',
+      label: 'Isi Daya',
       icon: <Zap size={16} className="text-[#9A6700]" aria-hidden="true" />,
     },
     {
       id: 'available',
-      label: 'Available Only',
+      label: 'Tersedia Saja',
       icon: <CheckCircle2 size={16} className="text-[#2E7D32]" aria-hidden="true" />,
     },
   ];

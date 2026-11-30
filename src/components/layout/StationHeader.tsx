@@ -9,7 +9,7 @@ interface StationHeaderProps {
   className?: string;
 }
 
-const OUTSIDE_PILOT_NOTICE = 'Anda berada di luar stasiun uji coba. Menampilkan stasiun terdekat.';
+const OUTSIDE_PILOT_NOTICE = 'Kamu berada di luar stasiun uji coba. Menampilkan stasiun terdekat.';
 
 /**
  * Floating card with the detected (or chosen) station, a round "change station" button,
@@ -25,7 +25,7 @@ export const StationHeader: React.FC<StationHeaderProps> = ({ className = '' }) 
   } = useLocation();
 
   const notice = isFarFromPilotStations ? OUTSIDE_PILOT_NOTICE : locationError;
-  const label = isFarFromPilotStations ? 'Nearest Station' : 'Current Station';
+  const label = isFarFromPilotStations ? 'Stasiun Terdekat' : 'Stasiun Saat Ini';
 
   return (
     <>
@@ -40,7 +40,7 @@ export const StationHeader: React.FC<StationHeaderProps> = ({ className = '' }) 
           <div className="min-w-0 flex-1">
             <span className="text-[10px] font-semibold tracking-wider text-slate-500 uppercase flex items-center gap-1">
               {isLocating && <LocateFixed size={11} className="animate-pulse" aria-hidden="true" />}
-              {isLocating ? 'Detecting location…' : label}
+              {isLocating ? 'Mendeteksi lokasi…' : label}
             </span>
             <h1 className="text-base font-bold text-navy truncate leading-tight">
               Stasiun {selectedStation.name}

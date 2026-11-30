@@ -39,7 +39,7 @@ export function StationCreateSheet({ onClose, onCreated }: { onClose: () => void
     const lat = toNumber(latitude);
     const lng = toNumber(longitude);
     if (!validCoordinates(lat, lng)) {
-      showToast('Isi latitude dan longitude dengan angka, misalnya -6.2266 dan 106.8582.', 'error');
+      showToast('Isi lintang dan bujur dengan angka, misalnya -6.2266 dan 106.8582.', 'error');
       return;
     }
     setIsSaving(true);
@@ -68,10 +68,10 @@ export function StationCreateSheet({ onClose, onCreated }: { onClose: () => void
           <input id="st-lines" value={lines} onChange={(e) => setLines(e.target.value)} className={inputClass} placeholder="Bogor Line" />
         </FormField>
         <div className="grid grid-cols-2 gap-2">
-          <FormField id="st-lat" label="Latitude">
+          <FormField id="st-lat" label="Lintang (latitude)">
             <input id="st-lat" inputMode="decimal" required value={latitude} onChange={(e) => setLatitude(e.target.value)} className={inputClass} placeholder="-6.2426" />
           </FormField>
-          <FormField id="st-lng" label="Longitude">
+          <FormField id="st-lng" label="Bujur (longitude)">
             <input id="st-lng" inputMode="decimal" required value={longitude} onChange={(e) => setLongitude(e.target.value)} className={inputClass} placeholder="106.8584" />
           </FormField>
         </div>
@@ -106,7 +106,7 @@ export function StationEditSheet({
     const lat = toNumber(latitude);
     const lng = toNumber(longitude);
     if (!validCoordinates(lat, lng)) {
-      showToast('Isi latitude dan longitude dengan angka, misalnya -6.2266 dan 106.8582.', 'error');
+      showToast('Isi lintang dan bujur dengan angka, misalnya -6.2266 dan 106.8582.', 'error');
       return;
     }
     setIsSaving(true);
@@ -126,7 +126,7 @@ export function StationEditSheet({
   };
 
   return (
-    <BottomSheet isOpen onClose={onClose} title="Edit Stasiun" description={station.name}>
+    <BottomSheet isOpen onClose={onClose} title="Ubah Stasiun" description={station.name}>
       <form onSubmit={submit} className="flex flex-col gap-3">
         <FormField id="edit-st-name" label="Nama stasiun">
           <input id="edit-st-name" required maxLength={80} value={name} onChange={(e) => setName(e.target.value)} className={inputClass} />
@@ -135,10 +135,10 @@ export function StationEditSheet({
           <input id="edit-st-lines" value={lines} onChange={(e) => setLines(e.target.value)} className={inputClass} />
         </FormField>
         <div className="grid grid-cols-2 gap-2">
-          <FormField id="edit-st-lat" label="Latitude">
+          <FormField id="edit-st-lat" label="Lintang (latitude)">
             <input id="edit-st-lat" inputMode="decimal" required value={latitude} onChange={(e) => setLatitude(e.target.value)} className={inputClass} />
           </FormField>
-          <FormField id="edit-st-lng" label="Longitude">
+          <FormField id="edit-st-lng" label="Bujur (longitude)">
             <input id="edit-st-lng" inputMode="decimal" required value={longitude} onChange={(e) => setLongitude(e.target.value)} className={inputClass} />
           </FormField>
         </div>
@@ -177,7 +177,7 @@ export function FacilityCreateSheet({
     const x = toNumber(layoutX);
     const y = toNumber(layoutY);
     if (!validCoordinates(lat, lng)) {
-      showToast('Isi latitude dan longitude dengan angka.', 'error');
+      showToast('Isi lintang dan bujur dengan angka.', 'error');
       return;
     }
     if ([x, y].some((v) => v !== undefined && !(Number.isFinite(v) && v >= 0 && v <= 100))) {
@@ -224,7 +224,7 @@ export function FacilityCreateSheet({
                 }`}
               >
                 <Icon size={16} aria-hidden="true" />
-                {t === 'water' ? 'Air minum' : 'Charging'}
+                {t === 'water' ? 'Air minum' : 'Isi daya'}
               </button>
             );
           })}
@@ -244,10 +244,10 @@ export function FacilityCreateSheet({
           <input id="fac-detail" maxLength={300} value={locationDetail} onChange={(e) => setLocationDetail(e.target.value)} className={inputClass} placeholder="Dekat tangga ke underpass" />
         </FormField>
         <div className="grid grid-cols-2 gap-2">
-          <FormField id="fac-lat" label="Latitude">
+          <FormField id="fac-lat" label="Lintang (latitude)">
             <input id="fac-lat" inputMode="decimal" required value={latitude} onChange={(e) => setLatitude(e.target.value)} className={inputClass} />
           </FormField>
-          <FormField id="fac-lng" label="Longitude">
+          <FormField id="fac-lng" label="Bujur (longitude)">
             <input id="fac-lng" inputMode="decimal" required value={longitude} onChange={(e) => setLongitude(e.target.value)} className={inputClass} />
           </FormField>
         </div>
@@ -300,7 +300,7 @@ export function FacilityEditSheet({
   };
 
   return (
-    <BottomSheet isOpen onClose={onClose} title="Edit Fasilitas" description={facility.name}>
+    <BottomSheet isOpen onClose={onClose} title="Ubah Fasilitas" description={facility.name}>
       <form onSubmit={submit} className="flex flex-col gap-3">
         <FormField id="edit-fac-name" label="Nama fasilitas">
           <input id="edit-fac-name" required maxLength={120} value={name} onChange={(e) => setName(e.target.value)} className={inputClass} />
@@ -322,7 +322,7 @@ export function FacilityEditSheet({
           <span className="text-xs text-slate-700">
             <span className="block font-semibold">Fasilitas aktif</span>
             <span className="block text-slate-500 mt-0.5">
-              Matikan jika fasilitas dibongkar atau tidak ada lagi. Fasilitas nonaktif tidak tampil di aplikasi dan chatbot, tapi
+              Matikan jika fasilitas dibongkar atau tidak ada lagi. Fasilitas nonaktif tidak tampil di aplikasi dan asisten, tapi
               tetap ada di daftar admin dan bisa diaktifkan lagi.
             </span>
           </span>

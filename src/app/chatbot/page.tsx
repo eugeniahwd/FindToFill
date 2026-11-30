@@ -203,7 +203,7 @@ export default function ChatbotPage() {
                 <div className="max-w-[88%] mt-2 p-2.5 rounded-xl bg-white border border-slate-200 text-navy text-[11px] flex flex-col gap-2">
                   <span className="font-medium flex items-center gap-1.5">
                     <HelpCircle size={14} className="text-[#00628C] shrink-0" aria-hidden="true" />
-                    Apakah Anda di Stasiun {station.name}?
+                    Apakah kamu di Stasiun {station.name}?
                   </span>
                   <div className="flex gap-2">
                     <button

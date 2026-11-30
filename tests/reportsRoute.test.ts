@@ -45,7 +45,7 @@ describe('POST /api/reports', () => {
   it('requires a photo', async () => {
     const { status, body } = await json(await postReport(reportRequest({ ...valid(), photo: undefined })));
     expect(status).toBe(400);
-    expect(body.error.message).toBe('A photo is required.');
+    expect(body.error.message).toBe('Foto wajib dilampirkan.');
     expect(submitReport).not.toHaveBeenCalled();
   });
 

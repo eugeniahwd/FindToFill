@@ -49,14 +49,14 @@ describe('ReviewSheet', () => {
   it('starts as a new review for an unreviewed facility', () => {
     renderSheet();
     expect(screen.getByRole('button', { name: 'Kirim Ulasan' })).toBeInTheDocument();
-    expect(screen.getByLabelText(/Ulasan Anda/)).toHaveValue('');
+    expect(screen.getByLabelText(/Ulasanmu/)).toHaveValue('');
   });
 
   it('prefills the review and shows "Perbarui Ulasan" when an already reviewed facility is picked', async () => {
     renderSheet();
     await userEvent.click(screen.getByRole('radio', { name: /Water Station B/ }));
 
-    expect(screen.getByLabelText(/Ulasan Anda/)).toHaveValue('Airnya hangat');
+    expect(screen.getByLabelText(/Ulasanmu/)).toHaveValue('Airnya hangat');
     expect(screen.getByRole('radio', { name: '2 bintang' })).toHaveAttribute('aria-checked', 'true');
     expect(screen.getByRole('button', { name: 'Perbarui Ulasan' })).toBeInTheDocument();
   });
@@ -74,10 +74,10 @@ describe('ReviewSheet', () => {
       stampAwarded: true,
     });
     const { onSaved } = renderSheet();
-    await userEvent.type(screen.getByLabelText(/Ulasan Anda/), 'Segar');
+    await userEvent.type(screen.getByLabelText(/Ulasanmu/), 'Segar');
     await userEvent.click(screen.getByRole('button', { name: 'Kirim Ulasan' }));
 
-    expect(await screen.findByText('Ulasan terkirim! Stamp fasilitas diperoleh.')).toBeInTheDocument();
+    expect(await screen.findByText('Ulasan terkirim! Kamu dapat stempel fasilitas.')).toBeInTheDocument();
     expect(onSaved).toHaveBeenCalled();
   });
 });

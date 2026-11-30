@@ -56,14 +56,14 @@ export function ReviewSheet({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!comment.trim()) {
-      showToast('Harap tuliskan ulasan Anda.', 'error');
+      showToast('Tulis dulu ulasanmu.', 'error');
       return;
     }
     setIsSubmitting(true);
     try {
       const result = await reviewService.submitReview({ facilityId, rating, comment });
       if (result.stampAwarded) {
-        showToast('Ulasan terkirim! Stamp fasilitas diperoleh.', 'stamp');
+        showToast('Ulasan terkirim! Kamu dapat stempel fasilitas.', 'stamp');
       } else {
         showToast(result.created ? 'Ulasan berhasil dikirim!' : 'Ulasan berhasil diperbarui.', 'success');
       }
@@ -124,14 +124,14 @@ export function ReviewSheet({
             </div>
             {isEdit && (
               <p className="text-[11px] text-slate-500 mt-1.5">
-                Anda sudah mengulas fasilitas ini. Mengirim lagi akan memperbarui ulasan Anda.
+                Kamu sudah mengulas fasilitas ini. Mengirim lagi akan memperbarui ulasanmu.
               </p>
             )}
           </div>
 
           <div>
-            <span className="block text-xs font-semibold text-slate-700 mb-1">Rating (1 - 5 bintang)</span>
-            <div className="flex items-center gap-2" role="radiogroup" aria-label="Rating">
+            <span className="block text-xs font-semibold text-slate-700 mb-1">Penilaian (1 - 5 bintang)</span>
+            <div className="flex items-center gap-2" role="radiogroup" aria-label="Penilaian">
               {[1, 2, 3, 4, 5].map((star) => (
                 <button
                   type="button"
@@ -150,7 +150,7 @@ export function ReviewSheet({
 
           <div>
             <label htmlFor="review-comment" className="block text-xs font-semibold text-slate-700 mb-1">
-              Ulasan Anda (maks {MAX_CHARS} karakter)
+              Ulasanmu (maks {MAX_CHARS} karakter)
             </label>
             <textarea
               id="review-comment"

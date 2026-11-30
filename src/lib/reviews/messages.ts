@@ -7,11 +7,11 @@ export function reviewErrorMessage(err: unknown): string {
     case 'RATE_LIMITED':
       return 'Terlalu banyak ulasan dalam satu jam. Coba lagi nanti.';
     case 'UNAUTHORIZED':
-      return 'Sesi login berakhir. Silakan masuk lagi.';
+      return 'Sesi masuk berakhir. Masuk lagi, ya.';
     case 'NOT_FOUND':
       return 'Fasilitas tidak ditemukan atau sudah tidak aktif.';
     case 'CONFLICT':
-      return 'Ulasan Anda untuk fasilitas ini sudah dihapus moderator dan tidak bisa dikirim ulang.';
+      return 'Ulasanmu untuk fasilitas ini sudah dihapus moderator dan tidak bisa dikirim ulang.';
     case 'VALIDATION_ERROR':
       return 'Pilih fasilitas, beri bintang 1-5, dan tulis ulasan (maks 500 karakter).';
     default:

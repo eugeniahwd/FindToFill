@@ -5,11 +5,11 @@ import { EffectiveStatus } from '@/lib/types';
 
 describe('StatusBadge Component', () => {
   const statuses: { status: EffectiveStatus; expectedText: string }[] = [
-    { status: 'available', expectedText: 'Available' },
-    { status: 'empty', expectedText: 'Empty' },
-    { status: 'broken', expectedText: 'Broken' },
-    { status: 'under_maintenance', expectedText: 'Under Maintenance' },
-    { status: 'unknown', expectedText: 'No recent report' },
+    { status: 'available', expectedText: 'Tersedia' },
+    { status: 'empty', expectedText: 'Kosong' },
+    { status: 'broken', expectedText: 'Rusak' },
+    { status: 'under_maintenance', expectedText: 'Sedang perawatan' },
+    { status: 'unknown', expectedText: 'Belum ada laporan' },
   ];
 
   statuses.forEach(({ status, expectedText }) => {

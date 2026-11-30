@@ -16,7 +16,7 @@ export async function GET(request: Request, { params }: IdRouteContext) {
     const { dayType } = scheduleListQuerySchema.parse(queryParams(request));
     const db = await createSupabaseServerClient();
     await requireAdmin(db);
-    if (!(await getStation(db, id))) throw new ApiError(404, 'NOT_FOUND', 'Station not found.');
+    if (!(await getStation(db, id))) throw new ApiError(404, 'NOT_FOUND', 'Stasiun tidak ditemukan.');
     return NextResponse.json({ schedules: await listStationSchedules(db, id, dayType) });
   } catch (err) {
     return handleRouteError(err);
@@ -30,7 +30,7 @@ export async function POST(request: Request, { params }: IdRouteContext) {
     const db = await createSupabaseServerClient();
     await requireAdmin(db);
     const input = scheduleCreateSchema.parse(await readJsonBody(request));
-    if (!(await getStation(db, id))) throw new ApiError(404, 'NOT_FOUND', 'Station not found.');
+    if (!(await getStation(db, id))) throw new ApiError(404, 'NOT_FOUND', 'Stasiun tidak ditemukan.');
     return NextResponse.json({ schedule: await addSchedule(db, id, input) }, { status: 201 });
   } catch (err) {
     return handleRouteError(err);
