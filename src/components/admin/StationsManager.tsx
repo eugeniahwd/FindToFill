@@ -18,7 +18,7 @@ const editButtonClass =
 
 /**
  * Stations tab (SPEC 4.7): add and edit stations, add and edit facilities (including switching
- * one off), manage the timetable. Layout image upload is on hold (team decision).
+ * one off), manage the timetable.
  */
 export function StationsManager({
   stations,

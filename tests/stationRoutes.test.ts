@@ -56,18 +56,16 @@ describe('id validation', () => {
 });
 
 describe('GET /api/stations/[id]', () => {
-  it('returns the station with its layouts', async () => {
+  it('returns the station', async () => {
     mocked.getStation.mockResolvedValue(station);
-    mocked.listStationLayouts.mockResolvedValue([]);
     expect(await json(await getStationDetail(req, ctx(STATION_ID)))).toEqual({
       status: 200,
-      body: { station, layouts: [] },
+      body: { station },
     });
   });
 
   it('returns 404 for an unknown station', async () => {
     mocked.getStation.mockResolvedValue(null);
-    mocked.listStationLayouts.mockResolvedValue([]);
     const { status, body } = await json(await getStationDetail(req, ctx(STATION_ID)));
     expect(status).toBe(404);
     expect(body.error.code).toBe('NOT_FOUND');

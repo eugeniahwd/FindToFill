@@ -50,7 +50,7 @@ describe('admin payload schemas', () => {
     expect(facilityUpdateSchema.safeParse({ isDemoData: false }).success).toBe(false);
     expect(facilityUpdateSchema.safeParse({ stationId: ID }).success).toBe(false);
     expect(facilityUpdateSchema.safeParse({}).success).toBe(false);
-    expect(facilityUpdateSchema.safeParse({ layoutX: 101 }).success).toBe(false);
+    expect(facilityUpdateSchema.safeParse({ layoutX: 50 }).success).toBe(false);
     expect(stationUpdateSchema.safeParse({ isDemoData: false }).success).toBe(false);
     expect(stationUpdateSchema.safeParse({ latitude: 91 }).success).toBe(false);
   });
@@ -78,7 +78,7 @@ describe('PATCH /api/admin/facilities/[id]', () => {
     const { status, body } = await json(await patchFacility(patch({ name: 'Renamed', locationDetail: 'Gate A' }), ctx));
     expect(status).toBe(200);
     expect(calls).toEqual({ table: 'facilities', update: { name: 'Renamed', location_detail: 'Gate A' } });
-    expect(body.facility).toMatchObject({ id: ID, name: 'Renamed', locationDetail: 'Gate A', layoutX: 40 });
+    expect(body.facility).toMatchObject({ id: ID, name: 'Renamed', locationDetail: 'Gate A' });
   });
 
   it('returns 400 for invalid JSON or fields, 404 when the facility does not exist', async () => {

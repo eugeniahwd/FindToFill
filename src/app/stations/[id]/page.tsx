@@ -19,11 +19,9 @@ import { useLocation } from '@/context/LocationContext';
 import {
   Station,
   FacilityWithStatus,
-  StationLayout,
   Review,
 } from '@/lib/types';
 import { FacilityCard } from '@/components/facility/FacilityCard';
-import { StationLayoutMap } from '@/components/facility/StationLayoutMap';
 import { ReviewSheet } from '@/components/review/ReviewSheet';
 import { EmptyState } from '@/components/common/EmptyState';
 import { FacilityCardSkeleton } from '@/components/common/LoadingSkeleton';
@@ -44,10 +42,8 @@ export default function StationDetailPage({ params }: PageProps) {
 
   const [station, setStation] = useState<Station | null>(null);
   const [facilities, setFacilities] = useState<FacilityWithStatus[]>([]);
-  const [layouts, setLayouts] = useState<StationLayout[]>([]);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [isFavorited, setIsFavorited] = useState(false);
-  const [activeTab, setActiveTab] = useState<'facilities' | 'layout'>('facilities');
   const [isLoading, setIsLoading] = useState(true);
 
   const [showReviewModal, setShowReviewModal] = useState(false);
@@ -56,16 +52,14 @@ export default function StationDetailPage({ params }: PageProps) {
     async function loadStationData() {
       setIsLoading(true);
       try {
-        const [st, facs, lay, revs] = await Promise.all([
+        const [st, facs, revs] = await Promise.all([
           stationService.getStationById(stationId),
           stationService.getStationFacilities(stationId, coords),
-          stationService.getStationLayouts(stationId),
           reviewService.getStationReviews(stationId),
         ]);
 
         setStation(st);
         setFacilities(facs);
-        setLayouts(lay);
         setReviews(revs);
 
         if (user) {
@@ -199,54 +193,14 @@ export default function StationDetailPage({ params }: PageProps) {
         </div>
       </div>
 
-      {/* Main Content Tabs: Facilities vs Station Layout */}
-      <div
-        role="tablist"
-        className="flex p-1 bg-slate-200/70 rounded-2xl"
-      >
-        <button
-          role="tab"
-          aria-selected={activeTab === 'facilities'}
-          onClick={() => setActiveTab('facilities')}
-          className={`min-touch-target flex-1 py-2 text-xs font-bold rounded-xl transition-all ${
-            activeTab === 'facilities'
-              ? 'bg-white text-navy shadow-xs'
-              : 'text-slate-600 hover:text-navy'
-          }`}
-        >
+      <section aria-labelledby="facility-list-heading" className="flex flex-col gap-3">
+        <h2 id="facility-list-heading" className="text-xs font-bold text-slate-500 uppercase tracking-wider">
           Daftar Fasilitas ({facilities.length})
-        </button>
-        <button
-          role="tab"
-          aria-selected={activeTab === 'layout'}
-          onClick={() => setActiveTab('layout')}
-          className={`min-touch-target flex-1 py-2 text-xs font-bold rounded-xl transition-all ${
-            activeTab === 'layout'
-              ? 'bg-white text-navy shadow-xs'
-              : 'text-slate-600 hover:text-navy'
-          }`}
-        >
-          Denah Stasiun
-        </button>
-      </div>
-
-      {/* Tab 1: Facilities List */}
-      {activeTab === 'facilities' && (
-        <div className="flex flex-col gap-3">
-          {facilities.map((fac) => (
-            <FacilityCard key={fac.id} facility={fac} />
-          ))}
-        </div>
-      )}
-
-      {/* Tab 2: Station Layout Floor Plan */}
-      {activeTab === 'layout' && (
-        <StationLayoutMap
-          stationName={station.name}
-          layouts={layouts}
-          facilities={facilities}
-        />
-      )}
+        </h2>
+        {facilities.map((fac) => (
+          <FacilityCard key={fac.id} facility={fac} />
+        ))}
+      </section>
 
       {/* Fixed Bottom Report CTA Button */}
       <div className="fixed bottom-16 left-0 right-0 z-30 flex justify-center px-4 pointer-events-none">

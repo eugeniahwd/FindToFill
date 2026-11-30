@@ -1,4 +1,4 @@
-import { Station, Facility, StationLayout, FacilityWithStatus } from '../types';
+import { Station, Facility, FacilityWithStatus } from '../types';
 import { withDistances, type Coordinates } from '../utils/locator';
 import { apiRequest, isMissing } from './apiClient';
 
@@ -16,18 +16,6 @@ export const stationService = {
       return station;
     } catch (err) {
       if (isMissing(err)) return null;
-      throw err;
-    }
-  },
-
-  async getStationLayouts(stationId: string): Promise<StationLayout[]> {
-    try {
-      const { layouts } = await apiRequest<{ layouts: StationLayout[] }>(
-        `/api/stations/${encodeURIComponent(stationId)}`,
-      );
-      return layouts;
-    } catch (err) {
-      if (isMissing(err)) return [];
       throw err;
     }
   },
@@ -84,8 +72,8 @@ export const stationService = {
 
 // Only send editable fields; the API rejects anything else.
 function pickFacilityUpdates(u: Partial<Facility>) {
-  const { name, type, platform, locationDetail, level, latitude, longitude, layoutX, layoutY, isActive } = u;
-  return { name, type, platform, locationDetail, level, latitude, longitude, layoutX, layoutY, isActive };
+  const { name, type, platform, locationDetail, level, latitude, longitude, isActive } = u;
+  return { name, type, platform, locationDetail, level, latitude, longitude, isActive };
 }
 
 function pickStationUpdates(u: Partial<Station>) {

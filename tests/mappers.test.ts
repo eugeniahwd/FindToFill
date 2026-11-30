@@ -1,4 +1,4 @@
-import { toFacility, toStation, toStationLayout, withStatus } from '@/lib/data/mappers';
+import { toFacility, toStation, withStatus } from '@/lib/data/mappers';
 import type { TableRow, ViewRow } from '@/lib/supabase/database.types';
 
 const facilityRow: TableRow<'facilities'> = {
@@ -24,22 +24,10 @@ describe('row mappers', () => {
     ).toEqual({ id: 's1', name: 'Tebet', lines: ['Bogor Line'], latitude: -6.2, longitude: 106.8, isPilot: true, isDemoData: false });
   });
 
-  it('maps nulls to undefined and keeps layout percentages numeric', () => {
+  it('maps nulls to undefined', () => {
     const facility = toFacility(facilityRow);
     expect(facility.platform).toBeUndefined();
-    expect(facility.layoutX).toBe(52);
-    expect(facility.layoutY).toBeUndefined();
     expect(facility.locationDetail).toBe('Near gate');
-  });
-
-  it('maps a layout row', () => {
-    expect(toStationLayout({ id: 'l1', station_id: 's1', level: 'L2', image_url: 'https://x/l2.png', notes: null })).toEqual({
-      id: 'l1',
-      stationId: 's1',
-      level: 'L2',
-      imageUrl: 'https://x/l2.png',
-      notes: undefined,
-    });
   });
 });
 
