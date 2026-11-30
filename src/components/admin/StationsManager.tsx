@@ -64,7 +64,7 @@ export function StationsManager({
                 {station.lines.length > 0 ? station.lines.join(', ') : 'Belum ada jalur'} · {station.latitude}, {station.longitude}
               </div>
             </div>
-            <button type="button" onClick={() => setSheet('edit-station')} className={editButtonClass} aria-label={`Edit stasiun ${station.name}`}>
+            <button type="button" onClick={() => setSheet('edit-station')} className={editButtonClass} aria-label={`Ubah stasiun ${station.name}`}>
               <Edit3 size={16} aria-hidden="true" />
             </button>
           </div>
@@ -101,7 +101,7 @@ export function StationsManager({
                         {[fac.level, fac.platform, fac.locationDetail].filter(Boolean).join(' · ')}
                       </div>
                     </div>
-                    <button type="button" onClick={() => setEditing(fac)} className={editButtonClass} aria-label={`Edit ${fac.name}`}>
+                    <button type="button" onClick={() => setEditing(fac)} className={editButtonClass} aria-label={`Ubah ${fac.name}`}>
                       <Edit3 size={16} aria-hidden="true" />
                     </button>
                   </li>

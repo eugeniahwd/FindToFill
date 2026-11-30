@@ -46,7 +46,7 @@ export const StationLayoutMap: React.FC<StationLayoutMapProps> = ({
         key={fac.id}
         onClick={() => setSelectedFacility(fac)}
         style={{ left: `${fac.layoutX}%`, top: `${fac.layoutY}%` }}
-        aria-label={`${fac.name} (${isWater ? 'Water' : 'Charging'})`}
+        aria-label={`${fac.name} (${isWater ? 'Air Minum' : 'Isi Daya'})`}
         className={`absolute -translate-x-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full flex items-center justify-center shadow-md border-2 border-white transition-transform hover:scale-110 active:scale-95 ${
           isWater ? 'bg-[#011638] text-white' : 'bg-[#FFD233] text-[#011638]'
         }`}
@@ -115,11 +115,11 @@ export const StationLayoutMap: React.FC<StationLayoutMapProps> = ({
               <ChevronLeft size={12} aria-hidden="true" />
               Jalur 1 & 2 (Peron Arah Bogor)
             </span>
-            <span className="px-1.5 py-0.5 rounded bg-white/80 text-slate-500 text-[9px]">Platform</span>
+            <span className="px-1.5 py-0.5 rounded bg-white/80 text-slate-500 text-[9px]">Peron</span>
           </div>
 
           <div className="absolute top-24 left-4 right-4 h-14 bg-white/90 rounded-xl border border-slate-200 shadow-xs flex flex-col justify-center px-4">
-            <span className="text-[11px] font-bold text-navy">Concourse {stationName} • Area Transit</span>
+            <span className="text-[11px] font-bold text-navy">Lobi {stationName} • Area Transit</span>
             <span className="text-[9px] text-slate-400">Eskalator • Lift Prioritas • Tap In/Out</span>
           </div>
 
@@ -128,7 +128,7 @@ export const StationLayoutMap: React.FC<StationLayoutMapProps> = ({
               Jalur 3 & 4 (Peron Arah Jakarta Kota)
               <ChevronRight size={12} aria-hidden="true" />
             </span>
-            <span className="px-1.5 py-0.5 rounded bg-white/80 text-slate-500 text-[9px]">Platform</span>
+            <span className="px-1.5 py-0.5 rounded bg-white/80 text-slate-500 text-[9px]">Peron</span>
           </div>
 
           {/* Exits indicators */}
@@ -165,13 +165,13 @@ export const StationLayoutMap: React.FC<StationLayoutMapProps> = ({
             <span className="w-4 h-4 rounded-full bg-[#011638] flex items-center justify-center text-white">
               <Droplet size={10} aria-hidden="true" />
             </span>
-            <span>Water</span>
+            <span>Air Minum</span>
           </div>
           <div className="flex items-center gap-1.5 font-medium text-slate-700">
             <span className="w-4 h-4 rounded-full bg-[#FFD233] flex items-center justify-center text-[#011638]">
               <Zap size={10} aria-hidden="true" />
             </span>
-            <span>Charging</span>
+            <span>Isi Daya</span>
           </div>
         </div>
 

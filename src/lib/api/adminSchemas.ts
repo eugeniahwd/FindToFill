@@ -30,7 +30,7 @@ export const facilityUpdateSchema = z
   })
   .partial()
   .strict()
-  .refine(atLeastOneField, 'Nothing to update.');
+  .refine(atLeastOneField, 'Tidak ada yang diubah.');
 
 export type FacilityUpdateInput = z.infer<typeof facilityUpdateSchema>;
 
@@ -59,7 +59,7 @@ export const stationUpdateSchema = z
   })
   .partial()
   .strict()
-  .refine(atLeastOneField, 'Nothing to update.');
+  .refine(atLeastOneField, 'Tidak ada yang diubah.');
 
 export type StationUpdateInput = z.infer<typeof stationUpdateSchema>;
 
@@ -139,7 +139,7 @@ export const scheduleCreateSchema = z
     line: z.string().trim().min(1).max(60),
     direction: z.string().trim().min(1).max(80),
     dayType: z.enum(['weekday', 'weekend']),
-    departureTime: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Use HH:MM (24-hour), e.g. 05:30.'),
+    departureTime: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Gunakan format JJ:MM (24 jam), contoh 05:30.'),
   })
   .strict();
 

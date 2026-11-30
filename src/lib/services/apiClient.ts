@@ -34,7 +34,7 @@ export async function apiRequest<T>(path: string, init: { method?: string; body?
   try {
     response = await fetch(path, { method: init.method ?? 'GET', cache: 'no-store', ...encodeBody(init.body) });
   } catch {
-    throw new ApiRequestError(0, 'NETWORK_ERROR', 'Cannot reach the server. Check your connection.');
+    throw new ApiRequestError(0, 'NETWORK_ERROR', 'Server tidak dapat dihubungi. Periksa koneksimu.');
   }
 
   const body: unknown = await response.json().catch(() => null);
@@ -42,7 +42,7 @@ export async function apiRequest<T>(path: string, init: { method?: string; body?
     // A non-JSON error (e.g. a Next.js HTML error page) has no { error } body: keep the HTTP status visible.
     const error = isApiErrorBody(body)
       ? body.error
-      : { code: 'INTERNAL_ERROR', message: `Request failed (HTTP ${response.status}).` };
+      : { code: 'INTERNAL_ERROR', message: `Permintaan gagal (HTTP ${response.status}).` };
     throw new ApiRequestError(response.status, error.code, error.message);
   }
   return body as T;

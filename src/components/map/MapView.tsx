@@ -218,7 +218,7 @@ const LeafletInnerMap = dynamic(
                 pathOptions={{ fillColor: '#00628C', fillOpacity: 1, color: '#ffffff', weight: 2 }}
               >
                 <Popup>
-                  <div className="text-xs font-bold text-navy">Lokasi Anda</div>
+                  <div className="text-xs font-bold text-navy">Lokasimu</div>
                 </Popup>
               </CircleMarker>
             )}

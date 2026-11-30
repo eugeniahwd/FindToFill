@@ -23,7 +23,7 @@ async function loadUser(authUser: AuthUser): Promise<User> {
 }
 
 function requirePassword(password?: string): string {
-  if (!password) throw new Error('Password is required.');
+  if (!password) throw new Error('Kata sandi wajib diisi.');
   return password;
 }
 
@@ -34,7 +34,7 @@ export const authService = {
       email: email.toLowerCase().trim(),
       password: requirePassword(password),
     });
-    if (error || !data.user) throw new Error(error?.message ?? 'Login failed.');
+    if (error || !data.user) throw new Error(error?.message ?? 'Gagal masuk.');
     return loadUser(data.user);
   },
 
@@ -46,10 +46,10 @@ export const authService = {
       // Read by the handle_new_user trigger to fill profiles.display_name.
       options: { data: { display_name: displayName?.trim() || undefined } },
     });
-    if (error || !data.user) throw new Error(error?.message ?? 'Registration failed.');
+    if (error || !data.user) throw new Error(error?.message ?? 'Pendaftaran gagal.');
     if (!data.session) {
       // "Confirm email" is enabled in Supabase Auth settings.
-      throw new Error('Check your email to confirm your account, then log in.');
+      throw new Error('Cek emailmu untuk konfirmasi akun, lalu masuk.');
     }
     return loadUser(data.user);
   },

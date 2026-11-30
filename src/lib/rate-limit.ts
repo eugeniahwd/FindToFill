@@ -40,7 +40,7 @@ export async function assertWithinRateLimit(
 
   if ((count ?? 0) >= rule.limit) {
     const minutes = Math.round(rule.windowMs / 60000);
-    throw new ApiError(429, 'RATE_LIMITED', `Limit reached: ${rule.limit} per ${minutes} minutes. Please try again later.`);
+    throw new ApiError(429, 'RATE_LIMITED', `Batas tercapai: ${rule.limit} kali per ${minutes} menit. Coba lagi nanti.`);
   }
 }
 
@@ -74,7 +74,7 @@ export function clientIpFrom(headers: Headers): string | null {
 export function hashIp(ip: string): string {
   const salt = process.env.IP_HASH_SALT;
   if (!salt && process.env.NODE_ENV === 'production') {
-    throw new ApiError(503, 'SERVICE_UNAVAILABLE', 'The server is not configured yet.');
+    throw new ApiError(503, 'SERVICE_UNAVAILABLE', 'Server belum dikonfigurasi.');
   }
   return createHmac('sha256', salt || DEV_IP_HASH_SALT).update(ip).digest('hex').slice(0, 32);
 }

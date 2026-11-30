@@ -130,7 +130,7 @@ export default function CommunityPage() {
         'success'
       );
     } catch {
-      showToast('Gagal mengubah favorit.', 'error');
+      showToast('Gagal mengubah favorit. Coba lagi.', 'error');
     }
   };
 
@@ -162,7 +162,7 @@ export default function CommunityPage() {
       <div>
         <h1 className="text-xl font-bold text-navy">Komunitas & Aktivitas</h1>
         <p className="text-xs text-slate-500">
-          Ulasan pengguna, stasiun favorit, dan koleksi stamp stasiun.
+          Ulasan pengguna, stasiun favorit, dan koleksi stempel stasiun.
         </p>
       </div>
 
@@ -181,7 +181,7 @@ export default function CommunityPage() {
               : 'text-slate-600 hover:text-navy'
           }`}
         >
-          Reviews
+          Ulasan
         </button>
         <button
           role="tab"
@@ -193,7 +193,7 @@ export default function CommunityPage() {
               : 'text-slate-600 hover:text-navy'
           }`}
         >
-          Favorites
+          Favorit
         </button>
         <button
           role="tab"
@@ -205,7 +205,7 @@ export default function CommunityPage() {
               : 'text-slate-600 hover:text-navy'
           }`}
         >
-          Stamp Map
+          Peta Stempel
         </button>
       </div>
 
@@ -281,7 +281,7 @@ export default function CommunityPage() {
               >
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-navy">
-                    {rev.userId === user?.id ? 'Ulasan Anda' : 'Penumpang KRL'}
+                    {rev.userId === user?.id ? 'Ulasanmu' : 'Penumpang KRL'}
                   </span>
                   <div className="flex items-center text-amber-500">
                     {Array.from({ length: 5 }).map((_, i) => (
@@ -311,10 +311,10 @@ export default function CommunityPage() {
                       setShowReviewModal(true);
                     }}
                     className="min-touch-target self-start px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5"
-                    aria-label={`Edit ulasan untuk ${rev.facilityName ?? 'fasilitas ini'}`}
+                    aria-label={`Ubah ulasan untuk ${rev.facilityName ?? 'fasilitas ini'}`}
                   >
                     <Pencil size={13} aria-hidden="true" />
-                    <span>Edit Ulasan</span>
+                    <span>Ubah Ulasan</span>
                   </button>
                 )}
               </div>
@@ -330,7 +330,7 @@ export default function CommunityPage() {
             <EmptyState
               icon={Lock}
               title="Masuk untuk Melihat Favorit"
-              message="Simpan stasiun yang sering Anda kunjungi untuk akses status dispenser dan charging lebih cepat."
+              message="Simpan stasiun yang sering kamu kunjungi agar status dispenser dan isi daya lebih cepat dilihat."
               actionLabel="Masuk Akun"
               onAction={() => requireAuth('/community')}
             />
@@ -409,10 +409,10 @@ export default function CommunityPage() {
               <div>
                 <h3 className="text-sm font-bold text-navy flex items-center gap-1.5">
                   <Award size={18} className="text-[#9A6700]" />
-                  <span>Koleksi Stamp Stasiun</span>
+                  <span>Koleksi Stempel Stasiun</span>
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Dapatkan 1 stamp saat melapor atau mengulas fasilitas stasiun!
+                  Dapatkan 1 stempel saat melapor atau mengulas fasilitas stasiun!
                 </p>
               </div>
               <div className="w-12 h-12 rounded-full bg-[#FFF8D6] text-[#9A6700] flex items-center justify-center font-bold text-sm border border-[#FFD233]/50">
@@ -423,7 +423,7 @@ export default function CommunityPage() {
             {/* Progress bar */}
             <div>
               <div className="flex justify-between text-[11px] font-semibold text-slate-500 mb-1">
-                <span>{stampedCount} of {totalPilotStations} pilot stations tried</span>
+                <span>{stampedCount} dari {totalPilotStations} stasiun uji coba sudah dicoba</span>
                 <span>{progressPercent}%</span>
               </div>
               <div className="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
@@ -467,14 +467,14 @@ export default function CommunityPage() {
                         </span>
                         {isStamped && (
                           <span className="px-2 py-0.5 rounded-full bg-[#2E7D32] text-white text-[10px] font-bold">
-                            STAMPED
+                            SUDAH
                           </span>
                         )}
                       </div>
                       <span className="text-xs text-slate-500 block mt-0.5">
                         {isStamped
                           ? 'Sudah pernah berkontribusi'
-                          : 'Belum ada laporan atau ulasan dari Anda'}
+                          : 'Belum ada laporan atau ulasan darimu'}
                       </span>
                     </div>
                   </div>
@@ -496,7 +496,7 @@ export default function CommunityPage() {
       {showReviewModal && (
         <ReviewSheet
           title="Tulis Ulasan Fasilitas"
-          description="Bantu penumpang lain dengan membagikan pengalaman Anda di fasilitas stasiun ini."
+          description="Bantu penumpang lain dengan membagikan pengalamanmu di fasilitas stasiun ini."
           facilities={stationFacilities}
           myReviews={reviews.filter((r) => r.userId === user?.id)}
           initialFacilityId={editFacilityId}

@@ -53,7 +53,7 @@ describe('reviewErrorMessage', () => {
   it.each([
     ['RATE_LIMITED', 429, /Terlalu banyak ulasan/],
     ['CONFLICT', 409, /dihapus moderator/],
-    ['UNAUTHORIZED', 401, /masuk lagi/],
+    ['UNAUTHORIZED', 401, /Masuk lagi/],
   ])('maps %s to Indonesian text', (code, status, expected) => {
     expect(reviewErrorMessage(new ApiRequestError(status, code, 'x'))).toMatch(expected);
   });

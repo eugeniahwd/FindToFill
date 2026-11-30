@@ -18,7 +18,7 @@ export async function PATCH(request: Request, { params }: IdRouteContext) {
 
     const { data, error } = await db.from('facilities').update(updates).eq('id', id).select('*').maybeSingle();
     if (error) throw fromDatabaseError(error);
-    if (!data) throw new ApiError(404, 'NOT_FOUND', 'Facility not found.');
+    if (!data) throw new ApiError(404, 'NOT_FOUND', 'Fasilitas tidak ditemukan.');
     return NextResponse.json({ facility: toFacility(data) });
   } catch (err) {
     return handleRouteError(err);

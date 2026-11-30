@@ -13,7 +13,7 @@ export const StationPickerSheet: React.FC = () => {
       isOpen={showStationPicker}
       onClose={() => setShowStationPicker(false)}
       title="Pilih Stasiun KRL"
-      description="Fasilitas water dispenser dan charging station saat ini tersedia di stasiun uji coba berikut:"
+      description="Dispenser air dan stasiun pengisian daya saat ini tersedia di stasiun uji coba berikut:"
     >
       <div className="flex flex-col gap-2">
         {stations.map((st) => {

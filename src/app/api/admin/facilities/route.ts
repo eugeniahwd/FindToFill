@@ -18,7 +18,7 @@ export async function POST(request: Request) {
     const db = await createSupabaseServerClient();
     await requireAdmin(db);
     const input = facilityCreateSchema.parse(await readJsonBody(request));
-    if (!(await getStation(db, input.stationId))) throw new ApiError(404, 'NOT_FOUND', 'Station not found.');
+    if (!(await getStation(db, input.stationId))) throw new ApiError(404, 'NOT_FOUND', 'Stasiun tidak ditemukan.');
 
     const { data, error } = await db.from('facilities').insert(toFacilityInsert(input)).select('*').single();
     if (error) throw fromDatabaseError(error);

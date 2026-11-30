@@ -13,16 +13,16 @@ describe('BottomNav', () => {
     mockPathname = '/';
     render(<BottomNav />);
     const labels = screen.getAllByRole('link').map((link) => link.textContent);
-    expect(labels).toEqual(['Home', 'Maps', 'Stamp', 'Profile']);
+    expect(labels).toEqual(['Beranda', 'Peta', 'Stempel', 'Profil']);
   });
 
   it('marks Stamp active on the community page and links to the stamp tab', () => {
     mockPathname = '/community';
     render(<BottomNav />);
-    const stamp = screen.getByRole('link', { name: 'Stamp' });
+    const stamp = screen.getByRole('link', { name: 'Stempel' });
     expect(stamp).toHaveAttribute('aria-current', 'page');
     expect(stamp).toHaveAttribute('href', '/community?tab=stamps');
-    expect(screen.getByRole('link', { name: 'Home' })).not.toHaveAttribute('aria-current');
+    expect(screen.getByRole('link', { name: 'Beranda' })).not.toHaveAttribute('aria-current');
   });
 
   it('is hidden on the report form', () => {
@@ -38,7 +38,7 @@ describe('ChatbotFab', () => {
     (path) => {
       mockPathname = path;
       render(<ChatbotFab />);
-      expect(screen.getByRole('link', { name: 'Buka AI Asisten Chatbot' })).toHaveAttribute('href', '/chatbot');
+      expect(screen.getByRole('link', { name: 'Buka Asisten AI' })).toHaveAttribute('href', '/chatbot');
     },
   );
 

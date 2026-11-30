@@ -43,7 +43,7 @@ export async function submitReport(
     .eq('is_active', true)
     .maybeSingle();
   if (facilityError) throw fromDatabaseError(facilityError);
-  if (!facility) throw new ApiError(404, 'NOT_FOUND', 'Facility not found.');
+  if (!facility) throw new ApiError(404, 'NOT_FOUND', 'Fasilitas tidak ditemukan.');
 
   await assertWithinRateLimit(admin, userId, RATE_LIMITS.report);
 
@@ -52,7 +52,7 @@ export async function submitReport(
     .from(REPORT_PHOTO_BUCKET)
     .upload(photoPath, photo.bytes, { contentType: photo.type.mime, upsert: false });
   if (upload.error) {
-    throw new ApiError(503, 'SERVICE_UNAVAILABLE', 'Could not save the photo. Please try again.');
+    throw new ApiError(503, 'SERVICE_UNAVAILABLE', 'Foto gagal disimpan. Coba lagi.');
   }
 
   const { data: row, error: insertError } = await admin
