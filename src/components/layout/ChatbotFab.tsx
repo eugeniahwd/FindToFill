@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { usePathname } from 'next/navigation';
-import { MessageSquareText } from 'lucide-react';
+import { Bot } from 'lucide-react';
 
 /** Pages with their own fixed bottom button need the chatbot button lifted above it. */
 const RAISED_PATH_PREFIXES = ['/facilities'];
@@ -28,11 +28,16 @@ export const ChatbotFab: React.FC = () => {
       <div className="w-full max-w-md mx-auto flex justify-end px-4">
         <a
           href="/chatbot"
-          aria-label="Buka Asisten AI"
-          className="pointer-events-auto w-14 h-14 rounded-full bg-[#011638] text-white shadow-xl border-2 border-white flex items-center justify-center hover:bg-[#002255] active:scale-95 transition-all"
+          aria-label="Tanya AI, buka asisten"
+          className="pointer-events-auto flex flex-col items-center gap-1 active:scale-95 transition-transform"
         >
-          <span className="w-9 h-9 rounded-full bg-[#FFD233] text-[#011638] flex items-center justify-center">
-            <MessageSquareText size={20} aria-hidden="true" />
+          <span className="w-14 h-14 rounded-full bg-[#011638] text-white shadow-xl border-2 border-white flex items-center justify-center">
+            <span className="w-10 h-10 rounded-full bg-[#FFD233] text-[#011638] flex items-center justify-center">
+              <Bot size={24} className="chat-robot" aria-hidden="true" />
+            </span>
+          </span>
+          <span className="px-2 py-0.5 rounded-full bg-white text-[#011638] text-[11px] font-bold shadow-md border border-slate-200 whitespace-nowrap">
+            Tanya AI
           </span>
         </a>
       </div>
