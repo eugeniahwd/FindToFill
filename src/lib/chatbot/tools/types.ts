@@ -44,7 +44,17 @@ export interface StatusOutputRow {
   status: FacilityStatus;
   last_reported_at: string | null;
   minutes_ago: number | null;
+  /** minutes_ago for people: "5 menit lalu", "3 jam lalu", "2 hari lalu"; null without a report. */
+  last_report_text: string | null;
   active_report_count: number;
+}
+
+/** "5 menit lalu" under an hour, "3 jam lalu" under a day, else "2 hari lalu" (rounded down). */
+export function reportAgeText(minutesAgo: number | null): string | null {
+  if (minutesAgo === null) return null;
+  if (minutesAgo < 60) return `${minutesAgo} menit lalu`;
+  if (minutesAgo < 24 * 60) return `${Math.floor(minutesAgo / 60)} jam lalu`;
+  return `${Math.floor(minutesAgo / (24 * 60))} hari lalu`;
 }
 
 export interface StatusOutput {

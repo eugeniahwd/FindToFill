@@ -9,6 +9,7 @@ import { z } from 'zod';
 import { MAX_NEAREST_LIMIT, REPORT_WINDOW_DAYS } from '../config';
 import type { FacilityStatus } from '../contract';
 import {
+  reportAgeText,
   Tool,
   ToolInputError,
   type StatusOutput,
@@ -58,14 +59,16 @@ export class FacilityStatusTool extends Tool<z.infer<typeof args>> {
     const statuses: StatusOutputRow[] = known.map((id) => {
       const row = rows.get(id);
       const lastReportedAt = row?.lastReportedAt ?? null;
+      const minutesAgo =
+        lastReportedAt === null
+          ? null
+          : Math.max(0, Math.floor((ctx.now.getTime() - Date.parse(lastReportedAt)) / 60_000));
       return {
         facility_id: id,
         status: row?.status ?? 'unknown',
         last_reported_at: lastReportedAt,
-        minutes_ago:
-          lastReportedAt === null
-            ? null
-            : Math.max(0, Math.floor((ctx.now.getTime() - Date.parse(lastReportedAt)) / 60_000)),
+        minutes_ago: minutesAgo,
+        last_report_text: reportAgeText(minutesAgo),
         active_report_count: row?.activeReportCount ?? 0,
       };
     });

@@ -76,7 +76,15 @@ export type AnswerProblem =
   | 'ungrounded_number'
   | 'status_claim'
   /** time_to_refill: no answer to "is there time?", or the opposite of what the tool computed. */
-  | 'time_verdict';
+  | 'time_verdict'
+  /** The detected station's name is missing (prompt rule 6). */
+  | 'missing_station'
+  /** A distance from the station center without "perkiraan" (prompt rule 6). */
+  | 'missing_approximate'
+  /** A reported status without when it was reported (prompt rule 8). */
+  | 'missing_report_time'
+  /** "Tidak tersedia" when no facility is reported empty, broken, or in maintenance (rule 7). */
+  | 'unknown_as_unavailable';
 
 export interface AnswerCheck {
   ok: boolean;
@@ -135,6 +143,7 @@ export function checkAnswer(
   if (quickMessageId === 'time_to_refill' && wrongTimeVerdict(message, evidence)) {
     problems.add('time_verdict');
   }
+  for (const problem of missingParts(message, quickMessageId, evidence)) problems.add(problem);
 
   return {
     ok: problems.size === 0,
@@ -202,6 +211,50 @@ function claimsWorking(message: string, evidence: Evidence): boolean {
     }
     return false;
   });
+}
+
+const DISTANCE_PATTERN = /\d+\s*(?:m|meter)\b/i;
+const NOT_AVAILABLE_PATTERN = /\b(?:tidak|tak)\s+(?:ada\s+)?(?:\S+\s+){0,5}?tersedia\b/i;
+const NEGATIVE_STATUSES = new Set(['empty', 'broken', 'under_maintenance']);
+
+/**
+ * Prompt rules 6 to 8 as checks, from live answers on 2026-11-30: no station name, "sekitar
+ * 11 meter" from the station center, a status without its report time, and "tidak ada yang
+ * tersedia" when every status was only unknown.
+ */
+function missingParts(
+  message: string,
+  quickMessageId: QuickMessageId,
+  evidence: Evidence,
+): AnswerProblem[] {
+  const problems: AnswerProblem[] = [];
+  const text = message.toLowerCase();
+  const station = evidence.outputs.location?.station.name;
+  if (station && !text.includes(station.toLowerCase())) problems.push('missing_station');
+
+  if (
+    evidence.outputs.nearest?.distance_basis === 'station_center' &&
+    DISTANCE_PATTERN.test(message) &&
+    !/\bperkiraan\b/i.test(message)
+  ) {
+    problems.push('missing_approximate');
+  }
+
+  const statuses = [...evidence.statuses.values()];
+  // facility_working answers with a count; each card shows its own report time.
+  const reported =
+    quickMessageId !== 'facility_working' && statuses.some((s) => s.minutes_ago !== null);
+  if (reported && !/\blaporan\b|\bdilaporkan\b/i.test(message)) {
+    problems.push('missing_report_time');
+  }
+  if (
+    statuses.length > 0 &&
+    !statuses.some((s) => NEGATIVE_STATUSES.has(s.status)) &&
+    NOT_AVAILABLE_PATTERN.test(message)
+  ) {
+    problems.push('unknown_as_unavailable');
+  }
+  return problems;
 }
 
 // "masih sempat", "cukup waktu", "bisa mengisi"; negated ("tidak sempat") they mean the opposite.

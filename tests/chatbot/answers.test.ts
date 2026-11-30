@@ -6,7 +6,21 @@ import type { ChatbotDataProvider } from '@/lib/chatbot/data/provider';
 import { composeAnswer } from '@/lib/chatbot/deterministic';
 import { getTool } from '@/lib/chatbot/tools/registry';
 import { createEvidence, type Evidence, type ToolContext } from '@/lib/chatbot/tools/types';
-import { checkAnswer, parseFinalAnswer } from '@/lib/chatbot/validation';
+import { checkAnswer, parseFinalAnswer, type AnswerProblem } from '@/lib/chatbot/validation';
+
+// The completeness checks (rules 6 to 8) have their own tests below; the older tests use short
+// messages, so they look only at the other problems.
+const COMPLETENESS: AnswerProblem[] = [
+  'missing_station',
+  'missing_approximate',
+  'missing_report_time',
+  'unknown_as_unavailable',
+];
+function checkCore(...args: Parameters<typeof checkAnswer>): ReturnType<typeof checkAnswer> {
+  const check = checkAnswer(...args);
+  const problems = check.problems.filter((p) => !COMPLETENESS.includes(p));
+  return { ...check, problems, ok: problems.length === 0 };
+}
 
 const WED_0803 = new Date('2026-11-18T01:03:00.000Z');
 const WED_0808 = new Date('2026-11-18T01:08:00.000Z');
@@ -81,7 +95,7 @@ describe('deterministic answers', () => {
       'Di Stasiun Tebet, dispenser air yang terdekat, Water Dispenser (Gate A), ' +
         'berstatus kosong, laporan terakhir 40 menit lalu. Yang tersedia ada di ' +
         'Water Station, Platform 2, perkiraan 140 m dari titik tengah stasiun, ' +
-        'laporan terakhir 180 menit lalu.',
+        'laporan terakhir 3 jam lalu.',
     );
     expect(answer.facilityIds).toEqual(['fac-tebet-water-p2', 'fac-tebet-water-gate-a']);
   });
@@ -237,7 +251,7 @@ describe('checkAnswer', () => {
     const { evidence } = await water();
     const ids = [...evidence.facilities.keys()];
 
-    expect(checkAnswer({ message: GOOD, facilityIds: ids }, 'nearest_water', evidence)).toEqual({
+    expect(checkCore({ message: GOOD, facilityIds: ids }, 'nearest_water', evidence)).toEqual({
       ok: true,
       problems: [],
       facilityIds: ids.slice(0, 3),
@@ -246,7 +260,7 @@ describe('checkAnswer', () => {
 
   it('rejects a facility id that no tool returned, and drops it from the cards', async () => {
     const { evidence } = await water();
-    const check = checkAnswer(
+    const check = checkCore(
       { message: GOOD, facilityIds: ['fac-manggarai-water-p3', 'fac-invented'] },
       'nearest_water',
       evidence,
@@ -262,11 +276,11 @@ describe('checkAnswer', () => {
     const timestampMinute = reportedAt.slice(14, 16);
     const invented = { message: GOOD.replace('45 m', '99 m'), facilityIds: [] };
 
-    expect(checkAnswer(invented, 'nearest_water', evidence).problems).toEqual([
+    expect(checkCore(invented, 'nearest_water', evidence).problems).toEqual([
       'ungrounded_number',
     ]);
     expect(
-      checkAnswer(
+      checkCore(
         { message: `Laporan terakhir ${timestampMinute} menit lalu.`, facilityIds: [] },
         'nearest_water',
         evidence,
@@ -280,7 +294,7 @@ describe('checkAnswer', () => {
       dataset: 'injection',
     });
     const check = (message: string, id: QuickMessageId, ev: Evidence) =>
-      checkAnswer({ message, facilityIds: [] }, id, ev).problems;
+      checkCore({ message, facilityIds: [] }, id, ev).problems;
     const working = (message: string) => check(message, 'facility_working', evidence);
 
     expect(working('Ada dua dari enam fasilitas berstatus tersedia.')).toEqual([]);
@@ -295,7 +309,7 @@ describe('checkAnswer', () => {
   it('rejects calling a broken, empty, or unreported facility working', async () => {
     const { evidence } = await water();
     const problems = (message: string) =>
-      checkAnswer({ message, facilityIds: [] }, 'nearest_water', evidence).problems;
+      checkCore({ message, facilityIds: [] }, 'nearest_water', evidence).problems;
 
     expect(problems('Water Station, Platform 1 tersedia dan dekat.')).toEqual(['status_claim']);
     expect(problems('Hot and Cold Water di Platform 1-2 bisa dipakai.')).toEqual(['status_claim']);
@@ -308,11 +322,11 @@ describe('checkAnswer', () => {
     const none = await collect('nearest_charging', DEMO_STATIONS.sudirman);
     const all = { message: 'Semua fasilitas tersedia.', facilityIds: [] };
 
-    expect(checkAnswer(all, 'facility_working', working.evidence).problems).toEqual([
+    expect(checkCore(all, 'facility_working', working.evidence).problems).toEqual([
       'status_claim',
     ]);
     expect(
-      checkAnswer(
+      checkCore(
         { message: 'Charging station terdekat tersedia di aula utama.', facilityIds: [] },
         'nearest_charging',
         none.evidence,
@@ -323,7 +337,7 @@ describe('checkAnswer', () => {
   it('rejects URLs, markdown, emoji, long messages, and more than 3 sentences', async () => {
     const { evidence } = await water();
     const problems = (message: string) =>
-      checkAnswer({ message, facilityIds: [] }, 'nearest_water', evidence).problems;
+      checkCore({ message, facilityIds: [] }, 'nearest_water', evidence).problems;
 
     expect(problems('Lihat https://contoh.id')).toEqual(['url']);
     expect(problems('**Platform 3**')).toEqual(['markdown']);
@@ -337,7 +351,7 @@ describe('checkAnswer', () => {
     const { evidence } = await collect('review_summary');
     const message = 'Ada 4 ulasan air di Stasiun Manggarai dengan rating rata-rata 4 dari 5.';
 
-    expect(checkAnswer({ message, facilityIds: ['x'] }, 'review_summary', evidence)).toEqual({
+    expect(checkCore({ message, facilityIds: ['x'] }, 'review_summary', evidence)).toEqual({
       ok: true,
       problems: [],
       facilityIds: [],
@@ -398,8 +412,61 @@ describe('checkAnswer: the time_to_refill verdict', () => {
     const { evidence } = await collect('nearest_water');
     const message = 'Water Station di Platform 3 tersedia, perkiraan 45 m dari titik tengah stasiun.';
 
-    expect(checkAnswer({ message, facilityIds: [] }, 'nearest_water', evidence).problems).toEqual(
+    expect(checkCore({ message, facilityIds: [] }, 'nearest_water', evidence).problems).toEqual(
       [],
     );
+  });
+});
+
+describe('checkAnswer: station name, "perkiraan", report time (seen live on 2026-11-30)', () => {
+  const problems = async (
+    id: QuickMessageId,
+    message: string,
+    station: string = DEMO_STATIONS.manggarai,
+    options: { dataset?: DemoDataset } = {},
+  ) => {
+    const { evidence } = await collect(id, station, options);
+    return checkAnswer({ message, facilityIds: [] }, id, evidence).problems;
+  };
+
+  it('accepts every deterministic answer', async () => {
+    for (const id of ['nearest_water', 'nearest_charging', 'facility_working', 'review_summary'] as const) {
+      for (const station of Object.values(DEMO_STATIONS)) {
+        for (const dataset of ['default', 'no_reports'] as const) {
+          const { answer } = await deterministic(id, station, { dataset });
+          const found = await problems(id, answer.message, station, { dataset });
+          expect([id, station, dataset, found]).toEqual([id, station, dataset, []]);
+        }
+      }
+    }
+  });
+
+  it('wants the station name', async () => {
+    expect(await problems('review_summary', 'Tidak ada ulasan.', DEMO_STATIONS.tebet)).toContain(
+      'missing_station',
+    );
+  });
+
+  it('wants "perkiraan" for a distance from the station center', async () => {
+    const message =
+      'Di Stasiun Manggarai, Water Station di Platform 3 tersedia, sekitar 45 meter, laporan terakhir 5 menit lalu.';
+    expect(await problems('nearest_water', message)).toContain('missing_approximate');
+    expect(await problems('nearest_water', message.replace('sekitar', 'perkiraan'))).toEqual([]);
+  });
+
+  it('wants the report time when a status was reported', async () => {
+    const message = 'Di Stasiun Manggarai, Water Station di Platform 3 tersedia.';
+    expect(await problems('nearest_water', message)).toContain('missing_report_time');
+  });
+
+  it('rejects "tidak tersedia" when every status is only unknown', async () => {
+    const message =
+      'Tidak ada dispenser air yang tersedia di Stasiun Manggarai. Semua belum ada laporan dalam 7 hari terakhir.';
+    expect(await problems('nearest_water', message, DEMO_STATIONS.manggarai, { dataset: 'no_reports' })).toContain(
+      'unknown_as_unavailable',
+    );
+    const honest =
+      'Di Stasiun Manggarai, dispenser air terdekat belum ada laporan dalam 7 hari terakhir.';
+    expect(await problems('nearest_water', honest, DEMO_STATIONS.manggarai, { dataset: 'no_reports' })).toEqual([]);
   });
 });

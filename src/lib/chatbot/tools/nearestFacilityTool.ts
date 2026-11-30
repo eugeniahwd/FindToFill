@@ -57,7 +57,9 @@ export class NearestFacilityTool extends Tool<z.infer<typeof args>> {
         };
       })
       .sort((a, b) => a.distance_m - b.distance_m || a.name.localeCompare(b.name))
-      .slice(0, limit ?? DEFAULT_LIMIT);
+      // "any" feeds the "X dari Y fasilitas" count, so it always covers every facility (up to the
+      // maximum); a smaller limit from the model gave "2 dari 3" at a 6-facility station.
+      .slice(0, type === 'any' ? MAX_NEAREST_LIMIT : (limit ?? DEFAULT_LIMIT));
 
     const output: NearestOutput = {
       station_id: ctx.station.id,
