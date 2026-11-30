@@ -14,19 +14,18 @@ import { loadEnvConfig } from '@next/env';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '../src/lib/supabase/database.types';
 import { parseCsv } from '../src/lib/seed/csv';
+import { insertMissingSchedules } from '../src/lib/seed/schedules';
 import {
   facilityCsvSchema,
   parseRecords,
   scheduleCsvSchema,
   stationCsvSchema,
   type FacilitySeed,
-  type ScheduleSeed,
 } from '../src/lib/seed/rows';
 
 type Db = SupabaseClient<Database>;
 
 const SEED_DIR = join(process.cwd(), 'supabase', 'seed');
-const BATCH_SIZE = 500;
 
 function readCsv(file: string) {
   return parseCsv(readFileSync(join(SEED_DIR, file), 'utf8'));
@@ -72,33 +71,6 @@ async function seedFacilities(db: Db, stationIds: Map<string, string>, facilitie
   return { inserted, updated };
 }
 
-async function seedSchedules(db: Db, stationIds: Map<string, string>, schedules: ScheduleSeed[]) {
-  const { data: existing, error } = await db
-    .from('schedules')
-    .select('station_id, line, direction, day_type, departure_time')
-    .in('station_id', [...stationIds.values()]);
-  if (error) fail(`schedules: ${error.message}`);
-
-  const keyOf = (s: { station_id: string; line: string; direction: string; day_type: string; departure_time: string }) =>
-    [s.station_id, s.line, s.direction, s.day_type, s.departure_time].join('|');
-  const seen = new Set(existing.map(keyOf));
-
-  const toInsert = schedules
-    .map(({ stationName, row }) => ({ ...row, station_id: stationIdFor(stationIds, stationName) }))
-    .filter((row) => {
-      const key = keyOf(row);
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    });
-
-  for (let i = 0; i < toInsert.length; i += BATCH_SIZE) {
-    const { error: insertError } = await db.from('schedules').insert(toInsert.slice(i, i + BATCH_SIZE));
-    if (insertError) fail(`schedules: ${insertError.message}`);
-  }
-  return toInsert.length;
-}
-
 function loadSeedFiles() {
   return {
     stations: parseRecords(readCsv('stations.csv'), stationCsvSchema, 'stations.csv'),
@@ -137,7 +109,11 @@ async function main() {
 
   const stationIds = await seedStations(db, files.stations);
   const facilityResult = await seedFacilities(db, stationIds, files.facilities);
-  const schedulesInserted = await seedSchedules(db, stationIds, files.schedules);
+  const schedulesInserted = await insertMissingSchedules(
+    db,
+    [...stationIds.values()],
+    files.schedules.map(({ stationName, row }) => ({ ...row, station_id: stationIdFor(stationIds, stationName) })),
+  );
 
   console.log(
     `Seeded: ${stationIds.size} stations upserted, facilities ${facilityResult.inserted} inserted / ${facilityResult.updated} updated, ${schedulesInserted} schedules inserted.`,
