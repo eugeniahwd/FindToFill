@@ -84,10 +84,35 @@ describe('facilities page', () => {
     render(<FacilitiesPage />);
     await screen.findByText('Dispenser');
 
+    await userEvent.click(screen.getByRole('button', { name: 'Filter' }));
     await userEvent.click(screen.getByRole('radio', { name: 'Isi Daya' }));
     expect(screen.getByText('Tidak Ada yang Cocok')).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: 'Hapus filter' }));
     expect(screen.getByText('Dispenser')).toBeInTheDocument();
+  });
+
+  it('keeps the options behind one filter button that shows the active choice', async () => {
+    getFacilities.mockResolvedValue([facility('Dispenser', 'water', 10), facility('Colokan', 'charging', 20)]);
+    render(<FacilitiesPage />);
+    await screen.findByText('Dispenser');
+    expect(screen.queryByRole('radio')).not.toBeInTheDocument();
+
+    const button = screen.getByRole('button', { name: 'Filter' });
+    await userEvent.click(button);
+    expect(button).toHaveAttribute('aria-expanded', 'true');
+    await userEvent.click(screen.getByRole('radio', { name: 'Air Minum' }));
+
+    expect(screen.queryByRole('radio')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Filter: Air Minum' })).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByText('Colokan')).not.toBeInTheDocument();
+  });
+
+  it('closes the options with Escape', async () => {
+    getFacilities.mockResolvedValue([]);
+    render(<FacilitiesPage />);
+    await userEvent.click(screen.getByRole('button', { name: 'Filter' }));
+    await userEvent.keyboard('{Escape}');
+    expect(screen.queryByRole('radio')).not.toBeInTheDocument();
   });
 });
