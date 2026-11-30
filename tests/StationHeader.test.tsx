@@ -42,16 +42,16 @@ describe('StationHeader', () => {
     mockLocation();
     render(<StationHeader />);
     expect(screen.getByRole('heading', { name: 'Stasiun Manggarai' })).toBeInTheDocument();
-    expect(screen.getByText('Current Station')).toBeInTheDocument();
+    expect(screen.getByText('Stasiun Saat Ini')).toBeInTheDocument();
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
 
   it('attaches the outside-pilot notice when the user is far from the pilot stations', () => {
     mockLocation({ isFarFromPilotStations: true });
     render(<StationHeader />);
-    expect(screen.getByText('Nearest Station')).toBeInTheDocument();
+    expect(screen.getByText('Stasiun Terdekat')).toBeInTheDocument();
     expect(screen.getByRole('status')).toHaveTextContent(
-      'Anda berada di luar stasiun uji coba. Menampilkan stasiun terdekat.',
+      'Kamu berada di luar stasiun uji coba. Menampilkan stasiun terdekat.',
     );
   });
 

@@ -13,10 +13,10 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { label: 'Home', href: '/', icon: House },
-  { label: 'Maps', href: '/map', icon: Map },
-  { label: 'Stamp', href: '/community?tab=stamps', matchPath: '/community', icon: Stamp },
-  { label: 'Profile', href: '/profile', icon: User },
+  { label: 'Beranda', href: '/', icon: House },
+  { label: 'Peta', href: '/map', icon: Map },
+  { label: 'Stempel', href: '/community?tab=stamps', matchPath: '/community', icon: Stamp },
+  { label: 'Profil', href: '/profile', icon: User },
 ];
 
 function isItemActive(item: NavItem, pathname: string): boolean {

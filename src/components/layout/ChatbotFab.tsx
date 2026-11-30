@@ -28,7 +28,7 @@ export const ChatbotFab: React.FC = () => {
       <div className="w-full max-w-md mx-auto flex justify-end px-4">
         <a
           href="/chatbot"
-          aria-label="Buka AI Asisten Chatbot"
+          aria-label="Buka Asisten AI"
           className="pointer-events-auto w-14 h-14 rounded-full bg-[#011638] text-white shadow-xl border-2 border-white flex items-center justify-center hover:bg-[#002255] active:scale-95 transition-all"
         >
           <span className="w-9 h-9 rounded-full bg-[#FFD233] text-[#011638] flex items-center justify-center">

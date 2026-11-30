@@ -13,9 +13,9 @@ import { StationsManager } from '@/components/admin/StationsManager';
 type AdminTab = 'reports' | 'reviews' | 'stations';
 
 const TABS: { id: AdminTab; label: string }[] = [
-  { id: 'reports', label: 'Reports' },
-  { id: 'reviews', label: 'Reviews' },
-  { id: 'stations', label: 'Stations' },
+  { id: 'reports', label: 'Laporan' },
+  { id: 'reviews', label: 'Ulasan' },
+  { id: 'stations', label: 'Stasiun' },
 ];
 
 /**
@@ -57,7 +57,7 @@ export default function AdminPage() {
         </a>
         <div className="flex items-center gap-1.5 px-3 py-1 bg-red-50 text-[#BA1A1A] rounded-full text-xs font-bold border border-red-200">
           <ShieldAlert size={14} aria-hidden="true" />
-          <span>ADMIN MODERATOR</span>
+          <span>MODERATOR ADMIN</span>
         </div>
       </div>
 

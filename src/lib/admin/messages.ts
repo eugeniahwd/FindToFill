@@ -5,7 +5,7 @@ export function adminErrorMessage(err: unknown, fallback = 'Aksi gagal. Coba beb
   if (!(err instanceof ApiRequestError)) return fallback;
   switch (err.code) {
     case 'UNAUTHORIZED':
-      return 'Sesi login berakhir. Silakan masuk lagi.';
+      return 'Sesi masuk berakhir. Masuk lagi, ya.';
     case 'FORBIDDEN':
       return 'Akun ini bukan admin.';
     case 'NOT_FOUND':
@@ -13,7 +13,7 @@ export function adminErrorMessage(err: unknown, fallback = 'Aksi gagal. Coba beb
     case 'CONFLICT':
       return 'Data dengan nama ini sudah ada.';
     case 'VALIDATION_ERROR':
-      // The server names the field, e.g. "departureTime: Use HH:MM (24-hour), e.g. 05:30."
+      // The server names the field, e.g. "departureTime: Gunakan format JJ:MM (24 jam), contoh 05:30."
       return `Data belum valid (${err.message})`;
     case 'NETWORK_ERROR':
     case 'SERVICE_UNAVAILABLE':

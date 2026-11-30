@@ -20,12 +20,12 @@ export function isAdmin(user: SessionUser | null): boolean {
 }
 
 export function assertSignedIn(user: SessionUser | null): SessionUser {
-  if (!user) throw new ApiError(401, 'UNAUTHORIZED', 'Please log in first.');
+  if (!user) throw new ApiError(401, 'UNAUTHORIZED', 'Masuk akun dulu.');
   return user;
 }
 
 export function assertAdmin(user: SessionUser | null): SessionUser {
   const signedIn = assertSignedIn(user);
-  if (!isAdmin(signedIn)) throw new ApiError(403, 'FORBIDDEN', 'Admin access only.');
+  if (!isAdmin(signedIn)) throw new ApiError(403, 'FORBIDDEN', 'Khusus admin.');
   return signedIn;
 }

@@ -82,49 +82,49 @@ describe('Status Utilities and 7-day Active Window Rule', () => {
   describe('getStatusBadgeInfo', () => {
     it('maps "available" to Available with green styling', () => {
       const info = getStatusBadgeInfo('available');
-      expect(info.label).toBe('Available');
+      expect(info.label).toBe('Tersedia');
       expect(info.textClass).toContain('#2E7D32');
       expect(info.bgClass).toContain('#E8F5E9');
     });
 
     it('maps "empty" to Empty with amber styling', () => {
       const info = getStatusBadgeInfo('empty');
-      expect(info.label).toBe('Empty');
+      expect(info.label).toBe('Kosong');
       expect(info.bgClass).toContain('#FFF8D6');
     });
 
     it('maps "broken" to Broken with red styling', () => {
       const info = getStatusBadgeInfo('broken');
-      expect(info.label).toBe('Broken');
+      expect(info.label).toBe('Rusak');
       expect(info.bgClass).toContain('#FDECEA');
     });
 
     it('maps "under_maintenance" to Under Maintenance with slate styling', () => {
       const info = getStatusBadgeInfo('under_maintenance');
-      expect(info.label).toBe('Under Maintenance');
+      expect(info.label).toBe('Sedang perawatan');
       expect(info.bgClass).toContain('#ECEFF1');
     });
 
     it('maps "unknown" to No recent report with neutral gray styling', () => {
       const info = getStatusBadgeInfo('unknown');
-      expect(info.label).toBe('No recent report');
+      expect(info.label).toBe('Belum ada laporan');
       expect(info.bgClass).toContain('#F3F4F6');
     });
   });
 
   describe('formatTimeAgo', () => {
     it('returns "No recent report" for null date', () => {
-      expect(formatTimeAgo(null)).toBe('No recent report');
+      expect(formatTimeAgo(null)).toBe('Belum ada laporan');
     });
 
     it('returns "Just now" for dates within 1 minute', () => {
       const date = new Date(baseTime.getTime() - 30 * 1000).toISOString();
-      expect(formatTimeAgo(date, baseTime)).toBe('Just now');
+      expect(formatTimeAgo(date, baseTime)).toBe('Baru saja');
     });
 
     it('returns minutes ago', () => {
       const date = new Date(baseTime.getTime() - 15 * 60 * 1000).toISOString();
-      expect(formatTimeAgo(date, baseTime)).toBe('15 min ago');
+      expect(formatTimeAgo(date, baseTime)).toBe('15 menit lalu');
     });
   });
 });

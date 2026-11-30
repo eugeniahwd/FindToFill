@@ -84,7 +84,7 @@ export default function ReportPage({ params }: PageProps) {
       });
 
       if (stampAwarded) {
-        showToast('Laporan berhasil dikirim! Stamp fasilitas diperoleh.', 'stamp');
+        showToast('Laporan terkirim! Kamu dapat stempel fasilitas.', 'stamp');
       } else {
         showToast('Laporan berhasil dikirim! Terima kasih.', 'success');
       }
@@ -106,13 +106,13 @@ export default function ReportPage({ params }: PageProps) {
     {
       id: 'available',
       title: 'Tersedia / Berfungsi',
-      description: 'Air mengalir / colokan charging normal',
+      description: 'Air mengalir / colokan pengisian normal',
       icon: <CheckCircle2 size={24} className="text-[#2E7D32]" />,
       activeClasses: 'border-[#2E7D32] bg-[#E8F5E9] shadow-sm',
     },
     {
       id: 'empty',
-      title: 'Habis / Tidak Ada Daya',
+      title: 'Kosong / Tidak Ada Daya',
       description: 'Galon kosong / port tidak mengeluarkan arus',
       icon: <AlertTriangle size={24} className="text-[#9A6700]" />,
       activeClasses: 'border-[#FFD233] bg-[#FFF8D6] shadow-sm',
@@ -126,7 +126,7 @@ export default function ReportPage({ params }: PageProps) {
     },
     {
       id: 'under_maintenance',
-      title: 'Sedang Perbaikan',
+      title: 'Sedang Perawatan',
       description: 'Ada teknisi atau tanda dilarang pakai',
       icon: <Wrench size={24} className="text-[#607D8B]" />,
       activeClasses: 'border-[#607D8B] bg-[#ECEFF1] shadow-sm',
@@ -155,7 +155,7 @@ export default function ReportPage({ params }: PageProps) {
           <ArrowLeft size={18} />
         </button>
         <div>
-          <h1 className="text-base font-bold text-navy">Lapor Kondisi Langsung</h1>
+          <h1 className="text-base font-bold text-navy">Lapor Kondisi Terkini</h1>
           <p className="text-xs text-slate-500">Bantu sesama penumpang KRL</p>
         </div>
       </div>
@@ -186,7 +186,7 @@ export default function ReportPage({ params }: PageProps) {
         <Info size={16} className="text-[#00628C] shrink-0 mt-0.5" />
         <p className="leading-relaxed">
           Laporan hanya berlaku aktif selama <strong>7 hari</strong> untuk
-          menjaga keakuratan informasi real-time bagi para penumpang.
+          menjaga keakuratan informasi terkini bagi para penumpang.
         </p>
       </div>
 

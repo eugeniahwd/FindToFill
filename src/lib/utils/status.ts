@@ -16,7 +16,7 @@ export function isReportActive(
 
 /**
  * Resolves the facility's current active status from its reports.
- * If there are no active reports within the 7-day window, returns 'unknown' ("No recent report").
+ * If there are no active reports within the 7-day window, returns 'unknown' ("Belum ada laporan").
  */
 export function resolveFacilityStatus(
   reports: Report[],
@@ -52,25 +52,25 @@ export function resolveFacilityStatus(
 }
 
 /**
- * Formats relative time (e.g., "5 min ago", "2 hours ago", "3 days ago").
+ * Formats relative time (e.g., "5 menit lalu", "2 jam lalu", "3 hari lalu").
  */
 export function formatTimeAgo(isoDate: string | null, now: Date = new Date()): string {
-  if (!isoDate) return 'No recent report';
+  if (!isoDate) return 'Belum ada laporan';
   
   const diffMs = now.getTime() - new Date(isoDate).getTime();
-  if (diffMs < 0) return 'Just now';
+  if (diffMs < 0) return 'Baru saja';
   
   const diffSec = Math.floor(diffMs / 1000);
   const diffMin = Math.floor(diffSec / 60);
   const diffHour = Math.floor(diffMin / 60);
   const diffDay = Math.floor(diffHour / 24);
 
-  if (diffMin < 1) return 'Just now';
-  if (diffMin < 60) return `${diffMin} min ago`;
-  if (diffHour < 24) return `${diffHour} hr${diffHour > 1 ? 's' : ''} ago`;
-  if (diffDay < 7) return `${diffDay} day${diffDay > 1 ? 's' : ''} ago`;
+  if (diffMin < 1) return 'Baru saja';
+  if (diffMin < 60) return `${diffMin} menit lalu`;
+  if (diffHour < 24) return `${diffHour} jam lalu`;
+  if (diffDay < 7) return `${diffDay} hari lalu`;
   
-  return 'Over a week ago';
+  return 'Lebih dari seminggu lalu';
 }
 
 export interface StatusBadgeInfo {
@@ -86,7 +86,7 @@ export function getStatusBadgeInfo(status: EffectiveStatus): StatusBadgeInfo {
     case 'available':
       return {
         status,
-        label: 'Available',
+        label: 'Tersedia',
         textClass: 'text-[#2E7D32]',
         bgClass: 'bg-[#E8F5E9]',
         borderClass: 'border-[#2E7D32]/20',
@@ -94,7 +94,7 @@ export function getStatusBadgeInfo(status: EffectiveStatus): StatusBadgeInfo {
     case 'empty':
       return {
         status,
-        label: 'Empty',
+        label: 'Kosong',
         textClass: 'text-[#9A6700]',
         bgClass: 'bg-[#FFF8D6]',
         borderClass: 'border-[#FFD233]/40',
@@ -102,7 +102,7 @@ export function getStatusBadgeInfo(status: EffectiveStatus): StatusBadgeInfo {
     case 'broken':
       return {
         status,
-        label: 'Broken',
+        label: 'Rusak',
         textClass: 'text-[#BA1A1A]',
         bgClass: 'bg-[#FDECEA]',
         borderClass: 'border-[#BA1A1A]/20',
@@ -110,7 +110,7 @@ export function getStatusBadgeInfo(status: EffectiveStatus): StatusBadgeInfo {
     case 'under_maintenance':
       return {
         status,
-        label: 'Under Maintenance',
+        label: 'Sedang perawatan',
         textClass: 'text-[#607D8B]',
         bgClass: 'bg-[#ECEFF1]',
         borderClass: 'border-[#607D8B]/20',
@@ -119,7 +119,7 @@ export function getStatusBadgeInfo(status: EffectiveStatus): StatusBadgeInfo {
     default:
       return {
         status: 'unknown',
-        label: 'No recent report',
+        label: 'Belum ada laporan',
         textClass: 'text-[#6B7280]',
         bgClass: 'bg-[#F3F4F6]',
         borderClass: 'border-[#6B7280]/20',

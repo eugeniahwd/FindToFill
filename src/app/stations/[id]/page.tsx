@@ -122,7 +122,7 @@ export default function StationDetailPage({ params }: PageProps) {
       <div className="p-6 text-center">
         <EmptyState
           title="Stasiun Tidak Ditemukan"
-          message="Data stasiun yang Anda cari tidak tersedia."
+          message="Data stasiun yang kamu cari tidak tersedia."
           actionLabel="Kembali ke Beranda"
           onAction={() => router.push('/')}
         />
@@ -226,7 +226,7 @@ export default function StationDetailPage({ params }: PageProps) {
               : 'text-slate-600 hover:text-navy'
           }`}
         >
-          Station Layout (Denah)
+          Denah Stasiun
         </button>
       </div>
 

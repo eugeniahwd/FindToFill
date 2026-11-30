@@ -16,6 +16,6 @@ export async function readJsonBody(request: Request): Promise<unknown> {
   try {
     return await request.json();
   } catch {
-    throw new ApiError(400, 'VALIDATION_ERROR', 'Request body must be valid JSON.');
+    throw new ApiError(400, 'VALIDATION_ERROR', 'Isi permintaan harus JSON yang valid.');
   }
 }

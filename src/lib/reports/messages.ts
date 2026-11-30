@@ -11,7 +11,7 @@ export function reportErrorMessage(err: unknown): string {
     case 'PAYLOAD_TOO_LARGE':
       return 'Ukuran foto terlalu besar (maksimal 5 MB).';
     case 'UNAUTHORIZED':
-      return 'Sesi login berakhir. Silakan masuk lagi.';
+      return 'Sesi masuk berakhir. Masuk lagi, ya.';
     case 'NOT_FOUND':
       return 'Fasilitas tidak ditemukan atau sudah tidak aktif.';
     case 'VALIDATION_ERROR':

@@ -90,7 +90,7 @@ export const FacilityCard: React.FC<FacilityCardProps> = ({
             className="min-touch-target flex-1 py-2 px-3 rounded-xl bg-[#00628C] text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs hover:bg-[#004e70] transition-colors"
           >
             <Navigation size={14} />
-            <span>Navigate</span>
+            <span>Petunjuk Arah</span>
           </button>
 
           {/* View photo if present */}
@@ -112,7 +112,7 @@ export const FacilityCard: React.FC<FacilityCardProps> = ({
             aria-label="Laporkan kondisi fasilitas ini"
           >
             <Flag size={14} className="text-[#9A6700]" />
-            <span>Report</span>
+            <span>Lapor</span>
           </a>
         </div>
       </article>

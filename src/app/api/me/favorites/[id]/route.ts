@@ -14,7 +14,7 @@ export async function PUT(_request: Request, { params }: IdRouteContext) {
     const { id } = idParamsSchema.parse(await params);
     const db = await createSupabaseServerClient();
     const user = await requireUser(db);
-    if (!(await getStation(db, id))) throw new ApiError(404, 'NOT_FOUND', 'Station not found.');
+    if (!(await getStation(db, id))) throw new ApiError(404, 'NOT_FOUND', 'Stasiun tidak ditemukan.');
     await addFavorite(db, user.id, id);
     return NextResponse.json({ favorite: true });
   } catch (err) {
