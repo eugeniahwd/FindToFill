@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { Logo } from '@/components/common/Logo';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/context/ToastContext';
-import { Mail, Lock, User, ArrowRight, ShieldCheck, UserCheck } from 'lucide-react';
+import { Mail, Lock, User, ArrowRight } from 'lucide-react';
 
 function LoginContent() {
   const router = useRouter();
@@ -49,23 +49,6 @@ function LoginContent() {
     continueAsGuest();
     showToast('Lanjut sebagai tamu (mode jelajah).', 'info');
     router.push(returnTo);
-  };
-
-  // Demo user quick login helpers
-  const handleQuickDemo = async (type: 'commuter' | 'admin') => {
-    setIsSubmitting(true);
-    try {
-      if (type === 'admin') {
-        await login('admin@findtofill.id', 'password');
-        showToast('Masuk sebagai Demo Admin.', 'success');
-      } else {
-        await login('commuter@findtofill.id', 'password');
-        showToast('Masuk sebagai Demo Penumpang.', 'success');
-      }
-      router.push(returnTo);
-    } finally {
-      setIsSubmitting(false);
-    }
   };
 
   return (
@@ -210,33 +193,6 @@ function LoginContent() {
             className="min-touch-target w-full py-2.5 px-4 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold text-xs transition-colors flex items-center justify-center"
           >
             Lanjut sebagai Tamu
-          </button>
-        </div>
-      </div>
-
-      {/* Quick Demo Access Bar */}
-      <div className="mt-4 p-4 rounded-2xl bg-white/70 border border-slate-100 text-center">
-        <span className="text-[11px] font-semibold text-slate-400 block mb-2">
-          AKSES CEPAT DEMO (MOCK DATA)
-        </span>
-        <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={() => handleQuickDemo('commuter')}
-            disabled={isSubmitting}
-            className="min-touch-target flex-1 py-1.5 px-2 bg-slate-100 hover:bg-slate-200 rounded-xl text-xs font-semibold text-navy flex items-center justify-center gap-1.5"
-          >
-            <UserCheck size={14} className="text-[#00628C]" />
-            <span>Demo Penumpang</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => handleQuickDemo('admin')}
-            disabled={isSubmitting}
-            className="min-touch-target flex-1 py-1.5 px-2 bg-slate-100 hover:bg-slate-200 rounded-xl text-xs font-semibold text-navy flex items-center justify-center gap-1.5"
-          >
-            <ShieldCheck size={14} className="text-[#BA1A1A]" />
-            <span>Demo Admin</span>
           </button>
         </div>
       </div>
