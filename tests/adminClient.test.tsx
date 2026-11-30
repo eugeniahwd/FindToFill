@@ -89,18 +89,18 @@ describe('ReportsModeration', () => {
     expect(screen.getByText(/Stasiun Tebet · budi/)).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('radio', { name: 'Tebet' }));
-    await userEvent.click(within(screen.getByRole('radiogroup', { name: 'Filter status' })).getByRole('radio', { name: /Broken/i }));
+    await userEvent.click(within(screen.getByRole('radiogroup', { name: 'Filter status' })).getByRole('radio', { name: /Rusak/i }));
     expect(jest.mocked(adminService.getReports).mock.calls.at(-1)?.[0]).toEqual({ stationId: 's1', status: 'broken' });
   });
 
   it('asks before Remove, then marks the card as removed (no restore button)', async () => {
     jest.spyOn(adminService, 'removeReport').mockResolvedValue({ id: 'r1', removedAt: new Date().toISOString(), removedBy: 'a1' });
     renderTab();
-    await userEvent.click(await screen.findByRole('button', { name: 'Remove' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Hapus' }));
 
     const dialog = screen.getByRole('dialog');
     expect(within(dialog).getByText(/tidak bisa dibatalkan/)).toBeInTheDocument();
-    await userEvent.click(within(dialog).getByRole('button', { name: 'Remove' }));
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Hapus' }));
 
     expect(adminService.removeReport).toHaveBeenCalledWith('r1');
     expect(await screen.findByText(/Dihapus/)).toBeInTheDocument();
@@ -150,7 +150,7 @@ describe('StationsManager', () => {
     const onStationUpdated = jest.fn();
     renderTab(onStationUpdated);
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Edit stasiun Tebet' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Ubah stasiun Tebet' }));
     const dialog = screen.getByRole('dialog');
     const nameInput = within(dialog).getByLabelText('Nama stasiun');
     await userEvent.clear(nameInput);
@@ -169,13 +169,13 @@ describe('StationsManager', () => {
   it('rejects coordinates that are not numbers before calling the API', async () => {
     jest.spyOn(stationService, 'updateStation');
     renderTab();
-    await userEvent.click(await screen.findByRole('button', { name: 'Edit stasiun Tebet' }));
-    const lat = within(screen.getByRole('dialog')).getByLabelText('Latitude');
+    await userEvent.click(await screen.findByRole('button', { name: 'Ubah stasiun Tebet' }));
+    const lat = within(screen.getByRole('dialog')).getByLabelText('Lintang (latitude)');
     await userEvent.clear(lat);
     await userEvent.type(lat, 'abc');
     await userEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: /Simpan Perubahan/ }));
 
-    expect(await screen.findByText(/Isi latitude dan longitude dengan angka/)).toBeInTheDocument();
+    expect(await screen.findByText(/Isi lintang dan bujur dengan angka/)).toBeInTheDocument();
     expect(stationService.updateStation).not.toHaveBeenCalled();
   });
 
@@ -183,7 +183,7 @@ describe('StationsManager', () => {
     jest.spyOn(stationService, 'updateFacility').mockResolvedValue(facility('f1', 'Water Station Platform 2', false));
     renderTab();
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Edit Water Station Platform 2' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Ubah Water Station Platform 2' }));
     const toggle = within(screen.getByRole('dialog')).getByRole('checkbox', { name: /Fasilitas aktif/ });
     expect(toggle).toBeChecked();
     await userEvent.click(toggle);

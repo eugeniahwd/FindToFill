@@ -17,7 +17,7 @@ export async function POST(request: Request) {
 
     const { data, error } = await db.from('stations').insert(toStationInsert(input)).select('*').single();
     if (error) {
-      if (error.code === '23505') throw new ApiError(409, 'CONFLICT', 'A station with this name already exists.');
+      if (error.code === '23505') throw new ApiError(409, 'CONFLICT', 'Stasiun dengan nama ini sudah ada.');
       throw fromDatabaseError(error);
     }
     return NextResponse.json({ station: toStation(data) }, { status: 201 });

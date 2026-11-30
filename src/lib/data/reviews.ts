@@ -23,7 +23,7 @@ export interface SubmitReviewResult {
   stampAwarded: boolean;
 }
 
-const ALREADY_REVIEWED = 'You cannot review this facility again.';
+const ALREADY_REVIEWED = 'Kamu tidak bisa mengulas fasilitas ini lagi.';
 
 /** Non-removed reviews of a station's facilities, newest first. */
 export async function listStationReviews(
@@ -161,7 +161,7 @@ export async function submitReview(
     .eq('is_active', true)
     .maybeSingle();
   if (facilityError) throw fromDatabaseError(facilityError);
-  if (!facility) throw new ApiError(404, 'NOT_FOUND', 'Facility not found.');
+  if (!facility) throw new ApiError(404, 'NOT_FOUND', 'Fasilitas tidak ditemukan.');
 
   await assertWithinRateLimit(admin, userId, RATE_LIMITS.review);
 

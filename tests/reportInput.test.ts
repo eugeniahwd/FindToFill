@@ -67,7 +67,7 @@ describe('reportErrorMessage', () => {
     ['RATE_LIMITED', 429, /5 laporan per jam/],
     ['UNSUPPORTED_MEDIA_TYPE', 415, /JPEG, PNG, atau WebP/],
     ['PAYLOAD_TOO_LARGE', 413, /maksimal 5 MB/],
-    ['UNAUTHORIZED', 401, /masuk lagi/],
+    ['UNAUTHORIZED', 401, /Masuk lagi/],
   ])('maps %s to a clear Indonesian message', (code, status, expected) => {
     expect(reportErrorMessage(new ApiRequestError(status, code, 'x'))).toMatch(expected);
   });

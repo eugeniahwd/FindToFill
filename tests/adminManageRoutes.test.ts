@@ -116,7 +116,7 @@ describe('POST /api/admin/stations', () => {
     mockDb = fakeSupabase({ 'stations.insert': () => ({ error: { code: '23505', message: 'duplicate key value' } }) });
     const { status, body } = await json(await createStation(send('POST', { name: 'Tebet', latitude: 0, longitude: 0 })));
     expect(status).toBe(409);
-    expect(body.error.message).toBe('A station with this name already exists.');
+    expect(body.error.message).toBe('Stasiun dengan nama ini sudah ada.');
   });
 });
 

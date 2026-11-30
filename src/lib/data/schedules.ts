@@ -155,7 +155,7 @@ export async function addSchedule(db: Db, stationId: string, input: ScheduleCrea
 export async function deleteSchedule(db: Db, scheduleId: string): Promise<void> {
   const { data, error } = await db.from('schedules').delete().eq('id', scheduleId).select('id');
   if (error) throw fromDatabaseError(error);
-  if (data.length === 0) throw new ApiError(404, 'NOT_FOUND', 'Departure not found.');
+  if (data.length === 0) throw new ApiError(404, 'NOT_FOUND', 'Jadwal keberangkatan tidak ditemukan.');
 }
 
 /**

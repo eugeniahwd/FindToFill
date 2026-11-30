@@ -98,7 +98,7 @@ export const LocationProvider: React.FC<{ children: ReactNode }> = ({ children }
     setLocationError(null);
 
     if (typeof window === 'undefined' || !navigator.geolocation) {
-      setLocationError('Geolocation is not supported by your browser.');
+      setLocationError('Browser kamu tidak mendukung deteksi lokasi.');
       setIsLocating(false);
       setShowStationPicker(true);
       return;
@@ -112,7 +112,7 @@ export const LocationProvider: React.FC<{ children: ReactNode }> = ({ children }
         console.warn('Geolocation error or denied:', error.message);
         setLocationError(
           error.code === 1
-            ? 'Akses lokasi ditolak. Silakan pilih stasiun secara manual.'
+            ? 'Akses lokasi ditolak. Pilih stasiun secara manual.'
             : 'Gagal mendeteksi lokasi otomatis.'
         );
         setIsLocating(false);

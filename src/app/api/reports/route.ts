@@ -20,14 +20,14 @@ const MAX_BODY_BYTES = APP_CONFIG.MAX_PHOTO_BYTES + 64 * 1024;
 export async function POST(request: Request) {
   try {
     if (Number(request.headers.get('content-length') ?? 0) > MAX_BODY_BYTES) {
-      throw new ApiError(413, 'PAYLOAD_TOO_LARGE', 'Photo must be 5 MB or smaller.');
+      throw new ApiError(413, 'PAYLOAD_TOO_LARGE', 'Ukuran foto maksimal 5 MB.');
     }
 
     const db = await createSupabaseServerClient();
     const user = await requireUser(db);
 
     const form = await request.formData().catch(() => {
-      throw new ApiError(400, 'VALIDATION_ERROR', 'Request must be multipart form data.');
+      throw new ApiError(400, 'VALIDATION_ERROR', 'Permintaan harus berupa multipart form data.');
     });
     const fields = reportFieldsSchema.parse({
       facilityId: form.get('facilityId'),

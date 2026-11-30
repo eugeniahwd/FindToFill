@@ -14,7 +14,7 @@ export const reviewInputSchema = z
       .pipe(
         z
           .string()
-          .min(1, 'Please write a comment.')
+          .min(1, 'Tulis komentar dulu.')
           .max(APP_CONFIG.REVIEW_COMMENT_MAX_CHARS),
       ),
   })

@@ -28,15 +28,15 @@ export async function readPhotoField(
   value: FormDataEntryValue | null,
 ): Promise<{ bytes: Uint8Array; type: ImageType }> {
   if (!(value instanceof Blob) || value.size === 0) {
-    throw new ApiError(400, 'VALIDATION_ERROR', 'A photo is required.');
+    throw new ApiError(400, 'VALIDATION_ERROR', 'Foto wajib dilampirkan.');
   }
   if (value.size > APP_CONFIG.MAX_PHOTO_BYTES) {
-    throw new ApiError(413, 'PAYLOAD_TOO_LARGE', 'Photo must be 5 MB or smaller.');
+    throw new ApiError(413, 'PAYLOAD_TOO_LARGE', 'Ukuran foto maksimal 5 MB.');
   }
   const bytes = new Uint8Array(await value.arrayBuffer());
   const type = detectImageType(bytes);
   if (!type) {
-    throw new ApiError(415, 'UNSUPPORTED_MEDIA_TYPE', 'Photo must be a JPEG, PNG, or WebP image.');
+    throw new ApiError(415, 'UNSUPPORTED_MEDIA_TYPE', 'Foto harus berformat JPEG, PNG, atau WebP.');
   }
   return { bytes, type };
 }

@@ -58,7 +58,7 @@ export default function ProfilePage() {
 
   const handleLogout = async () => {
     await logout();
-    showToast('Anda telah keluar dari akun.', 'info');
+    showToast('Kamu sudah keluar dari akun.', 'info');
   };
 
   if (!user || isGuest) {
@@ -66,8 +66,8 @@ export default function ProfilePage() {
       <div className="flex-1 flex flex-col justify-center p-6">
         <EmptyState
           icon={UserIcon}
-          title="Mode Tamu (Guest)"
-          message="Anda sedang menjelajah sebagai tamu. Masuk atau daftar akun untuk menyimpan stasiun favorit, mengumpulkan stamp, dan melapor kondisi."
+          title="Mode Tamu"
+          message="Kamu sedang menjelajah sebagai tamu. Masuk atau daftar akun untuk menyimpan stasiun favorit, mengumpulkan stempel, dan melapor kondisi."
           actionLabel="Masuk / Daftar Akun"
           onAction={() => router.push('/login')}
         />
@@ -82,7 +82,7 @@ export default function ProfilePage() {
       {/* Page Header */}
       <div>
         <h1 className="text-xl font-bold text-navy">Profil Saya</h1>
-        <p className="text-xs text-slate-500">Kelola akun dan pantau kontribusi Anda.</p>
+        <p className="text-xs text-slate-500">Kelola akun dan pantau kontribusimu.</p>
       </div>
 
       {/* User Information Card */}
@@ -110,7 +110,7 @@ export default function ProfilePage() {
                 }`}
               >
                 {isAdmin ? <ShieldCheck size={12} /> : <UserIcon size={12} />}
-                <span>{isAdmin ? 'ADMINISTRATOR' : 'COMMUTER'}</span>
+                <span>{isAdmin ? 'ADMIN' : 'PENUMPANG'}</span>
               </span>
             </div>
           </div>
@@ -124,7 +124,7 @@ export default function ProfilePage() {
           >
             <div className="flex items-center gap-2">
               <ShieldAlert size={16} />
-              <span>Buka Admin Moderation Panel</span>
+              <span>Buka Panel Admin</span>
             </div>
             <ChevronRight size={16} />
           </a>
@@ -151,8 +151,8 @@ export default function ProfilePage() {
           <div className="w-8 h-8 rounded-full bg-[#FFF8D6] text-[#9A6700] flex items-center justify-center mb-1">
             <Award size={16} />
           </div>
-          <span className="text-xs font-bold text-navy">Stamp Stasiun</span>
-          <span className="text-[11px] text-slate-400">Pantau koleksi stamp</span>
+          <span className="text-xs font-bold text-navy">Stempel Stasiun</span>
+          <span className="text-[11px] text-slate-400">Pantau koleksi stempel</span>
         </a>
       </div>
 
@@ -189,7 +189,7 @@ export default function ProfilePage() {
         ) : (
           <div className="bg-white p-6 rounded-2xl border border-slate-100 text-center text-xs text-slate-500 flex flex-col items-center gap-1">
             <Flag size={20} className="text-slate-300 mb-1" />
-            <span>Belum ada laporan yang Anda kirimkan.</span>
+            <span>Belum ada laporan yang kamu kirim.</span>
           </div>
         )}
       </section>

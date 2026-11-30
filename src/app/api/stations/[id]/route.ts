@@ -12,7 +12,7 @@ export async function GET(_request: Request, { params }: IdRouteContext) {
     const { id } = idParamsSchema.parse(await params);
     const db = await createSupabaseServerClient();
     const [station, layouts] = await Promise.all([getStation(db, id), listStationLayouts(db, id)]);
-    if (!station) throw new ApiError(404, 'NOT_FOUND', 'Station not found.');
+    if (!station) throw new ApiError(404, 'NOT_FOUND', 'Stasiun tidak ditemukan.');
     return NextResponse.json({ station, layouts });
   } catch (err) {
     return handleRouteError(err);

@@ -16,7 +16,7 @@ export async function GET(_request: Request, { params }: IdRouteContext) {
     const { id } = idParamsSchema.parse(await params);
     const db = await createSupabaseServerClient();
     await requireAdmin(db);
-    if (!(await getStation(db, id))) throw new ApiError(404, 'NOT_FOUND', 'Station not found.');
+    if (!(await getStation(db, id))) throw new ApiError(404, 'NOT_FOUND', 'Stasiun tidak ditemukan.');
     return NextResponse.json({ facilities: await listAllStationFacilities(db, id) });
   } catch (err) {
     return handleRouteError(err);

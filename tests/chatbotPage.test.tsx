@@ -187,13 +187,13 @@ describe('ChatbotPage', () => {
     render(<ChatbotPage />);
 
     await userEvent.click(waterButton());
-    expect(await screen.findByText('Apakah Anda di Stasiun Manggarai?')).toBeInTheDocument();
+    expect(await screen.findByText('Apakah kamu di Stasiun Manggarai?')).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: 'Ganti stasiun' }));
     expect(location.setShowStationPicker).toHaveBeenCalledWith(true);
 
     await userEvent.click(screen.getByRole('button', { name: 'Ya, benar' }));
-    expect(screen.queryByText('Apakah Anda di Stasiun Manggarai?')).not.toBeInTheDocument();
+    expect(screen.queryByText('Apakah kamu di Stasiun Manggarai?')).not.toBeInTheDocument();
   });
 
   it('shows the schedule reminder', async () => {
