@@ -83,7 +83,7 @@ Supabase (free plan) provides PostgreSQL + pgvector, Auth, and Storage. Backend 
 | Path | What it is |
 | --- | --- |
 | `supabase/migrations/` | Schema, `facility_status` view (7-day window), `match_reviews`, `is_admin()`, RLS policies, storage buckets |
-| `supabase/seed/*.csv` | Pilot stations, facilities, schedules. Placeholder rows are demo data (`is_demo_data = true`, schedule directions end in `(DEMO)`) |
+| `supabase/seed/*.csv` | Pilot stations, facilities, and the KAI timetable (GAPEKA 2026). None of the rows are demo data (`is_demo_data = false`) |
 | `scripts/seed.ts` | Idempotent seed script (`npm run db:seed`) |
 | `src/lib/supabase/` | `client.ts` (browser), `server.ts` (route handlers, RLS), `admin.ts` (service role, server-only), `middleware.ts` (session refresh), `database.types.ts` |
 | `src/lib/api/errors.ts` | Standard `{ error: { code, message } }` responses |
