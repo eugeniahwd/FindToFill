@@ -23,14 +23,6 @@ export interface Station {
   isDemoData?: boolean;
 }
 
-export interface StationLayout {
-  id: string;
-  stationId: string;
-  level: string;
-  imageUrl?: string;
-  notes?: string;
-}
-
 export interface Facility {
   id: string;
   stationId: string;
@@ -41,8 +33,6 @@ export interface Facility {
   level?: string;
   latitude: number;
   longitude: number;
-  layoutX?: number; // 0 to 100 percent
-  layoutY?: number; // 0 to 100 percent
   isActive: boolean;
   isDemoData?: boolean;
 }

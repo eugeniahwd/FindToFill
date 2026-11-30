@@ -93,7 +93,7 @@ export default function HomePage() {
               href={`/stations/${selectedFacility.stationId}`}
               className="min-touch-target flex items-center justify-center gap-1 rounded-xl border border-slate-200 text-sm font-semibold text-[#00628C] hover:bg-slate-50"
             >
-              <span>Lihat denah & detail stasiun</span>
+              <span>Lihat detail stasiun</span>
               <ChevronRight size={16} aria-hidden="true" />
             </a>
           </div>

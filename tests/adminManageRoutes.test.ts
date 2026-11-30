@@ -132,16 +132,16 @@ describe('POST /api/admin/facilities', () => {
     expect(status).toBe(201);
     expect(mockDb.calls[0].payload).toEqual({
       station_id: STATION, type: 'water', name: 'Dispenser Baru', platform: null, location_detail: null, level: 'L1',
-      latitude: -6.2, longitude: 106.8, layout_x: null, layout_y: null, is_active: true,
+      latitude: -6.2, longitude: 106.8, is_active: true,
     });
     expect(body.facility).toMatchObject({ id: ID, level: 'L1', isActive: true });
   });
 
-  it('returns 404 for an unknown station and 400 for a bad type or layout position', async () => {
+  it('returns 404 for an unknown station and 400 for a bad type or an unknown field', async () => {
     jest.mocked(getStation).mockResolvedValue(null);
     expect((await createFacility(send('POST', valid))).status).toBe(404);
     expect((await createFacility(send('POST', { ...valid, type: 'toilet' }))).status).toBe(400);
-    expect((await createFacility(send('POST', { ...valid, layoutX: 120 }))).status).toBe(400);
+    expect((await createFacility(send('POST', { ...valid, layoutX: 50 }))).status).toBe(400);
     expect(mockDb.calls.filter((c) => c.op === 'insert')).toHaveLength(0);
   });
 });

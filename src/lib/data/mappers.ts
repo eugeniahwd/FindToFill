@@ -1,5 +1,5 @@
 import type { TableRow, ViewRow } from '@/lib/supabase/database.types';
-import type { Facility, FacilityWithStatus, Report, Review, Station, StationLayout } from '@/lib/types';
+import type { Facility, FacilityWithStatus, Report, Review, Station } from '@/lib/types';
 
 // Database rows (snake_case, null) -> app types (camelCase, undefined). No I/O here.
 
@@ -15,16 +15,6 @@ export function toStation(row: TableRow<'stations'>): Station {
   };
 }
 
-export function toStationLayout(row: TableRow<'station_layouts'>): StationLayout {
-  return {
-    id: row.id,
-    stationId: row.station_id,
-    level: row.level,
-    imageUrl: row.image_url,
-    notes: row.notes ?? undefined,
-  };
-}
-
 export function toFacility(row: TableRow<'facilities'>): Facility {
   return {
     id: row.id,
@@ -36,8 +26,6 @@ export function toFacility(row: TableRow<'facilities'>): Facility {
     level: row.level ?? undefined,
     latitude: row.latitude,
     longitude: row.longitude,
-    layoutX: row.layout_x === null ? undefined : Number(row.layout_x),
-    layoutY: row.layout_y === null ? undefined : Number(row.layout_y),
     isActive: row.is_active,
     isDemoData: row.is_demo_data,
   };

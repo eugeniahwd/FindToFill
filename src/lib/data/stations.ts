@@ -1,9 +1,9 @@
 import 'server-only';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/lib/supabase/database.types';
-import type { Facility, FacilityWithStatus, Station, StationLayout } from '@/lib/types';
+import type { Facility, FacilityWithStatus, Station } from '@/lib/types';
 import { fromDatabaseError } from '@/lib/api/errors';
-import { toFacility, toStation, toStationLayout, withStatus } from './mappers';
+import { toFacility, toStation, withStatus } from './mappers';
 import { signReportPhotos } from './photos';
 
 // Read access to stations and facilities. Every function takes the caller's client, so RLS
@@ -22,12 +22,6 @@ export async function getStation(db: Db, stationId: string): Promise<Station | n
   const { data, error } = await db.from('stations').select('*').eq('id', stationId).maybeSingle();
   if (error) throw fromDatabaseError(error);
   return data ? toStation(data) : null;
-}
-
-export async function listStationLayouts(db: Db, stationId: string): Promise<StationLayout[]> {
-  const { data, error } = await db.from('station_layouts').select('*').eq('station_id', stationId).order('level');
-  if (error) throw fromDatabaseError(error);
-  return data.map(toStationLayout);
 }
 
 /** Active facilities of a station with their current status (7-day window). Not sorted by distance. */

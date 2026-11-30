@@ -2,8 +2,6 @@ import { reviewService } from '@/lib/services/reviewService';
 import { communityService } from '@/lib/services/communityService';
 import { ApiRequestError } from '@/lib/services/apiClient';
 import { reviewErrorMessage } from '@/lib/reviews/messages';
-import { stationLevels } from '@/components/facility/StationLayoutMap';
-import type { FacilityWithStatus } from '@/lib/types';
 
 const fetchMock = jest.fn();
 beforeEach(() => {
@@ -56,17 +54,5 @@ describe('reviewErrorMessage', () => {
     ['UNAUTHORIZED', 401, /Masuk lagi/],
   ])('maps %s to Indonesian text', (code, status, expected) => {
     expect(reviewErrorMessage(new ApiRequestError(status, code, 'x'))).toMatch(expected);
-  });
-});
-
-describe('stationLevels (layout tabs)', () => {
-  const fac = (level?: string) => ({ level }) as FacilityWithStatus;
-
-  it('uses the layout images when the station has any', () => {
-    expect(stationLevels([{ id: 'a', stationId: 's', level: 'L2' }, { id: 'b', stationId: 's', level: 'L1' }], [])).toEqual(['L1', 'L2']);
-  });
-
-  it('falls back to the facility levels (default L1), without duplicates', () => {
-    expect(stationLevels([], [fac('L2'), fac(undefined), fac('L1'), fac('L2')])).toEqual(['L1', 'L2']);
   });
 });
