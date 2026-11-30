@@ -6,12 +6,14 @@ import React, {
   useState,
   useEffect,
   useCallback,
+  useMemo,
   ReactNode,
 } from 'react';
 import { WifiOff } from 'lucide-react';
 import { Station } from '@/lib/types';
 import { stationService } from '@/lib/services/stationService';
 import { findNearestStation } from '@/lib/utils/geo';
+import { withExampleStations } from '@/lib/mock/exampleStations';
 import { EmptyState } from '@/components/common/EmptyState';
 import { ListSkeleton } from '@/components/common/LoadingSkeleton';
 
@@ -26,6 +28,8 @@ interface LocationContextValue {
   locationError: string | null;
   /** Pilot stations from the database, sorted by name. */
   stations: Station[];
+  /** Every KRL station: the database ones plus example stations. */
+  allStations: Station[];
   detectedStation: Station | null;
   selectedStation: Station;
   selectStation: (station: Station) => void;
@@ -74,6 +78,8 @@ export const LocationProvider: React.FC<{ children: ReactNode }> = ({ children }
     };
   }, [loadAttempt]);
 
+  const allStations = useMemo(() => withExampleStations(stations), [stations]);
+
   // GPS picks the nearest station here. The chatbot also sends it with each POST /api/chat
   // request so the server can measure distances; it is never stored.
   const resolvePosition = useCallback(
@@ -81,7 +87,7 @@ export const LocationProvider: React.FC<{ children: ReactNode }> = ({ children }
       setCoords({ latitude, longitude });
       setLocationError(null);
 
-      const match = findNearestStation(latitude, longitude, stations);
+      const match = findNearestStation(latitude, longitude, allStations);
       if (match) {
         setDetectedStation(match.station);
         setSelectedStation(match.station);
@@ -90,7 +96,7 @@ export const LocationProvider: React.FC<{ children: ReactNode }> = ({ children }
       }
       setIsLocating(false);
     },
-    [stations],
+    [allStations],
   );
 
   const requestLocation = useCallback(() => {
@@ -156,6 +162,7 @@ export const LocationProvider: React.FC<{ children: ReactNode }> = ({ children }
         isLocating,
         locationError,
         stations,
+        allStations,
         detectedStation,
         selectedStation,
         selectStation,

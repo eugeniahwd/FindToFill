@@ -14,10 +14,10 @@ export interface MapTrain {
   color: string;
   /** "→ Manggarai/Jakarta Kota ±2 mnt" */
   label: string;
-  detail: { train: string; relasi: string; arrival: string };
+  detail: { train: string; relasi: string; arrival: string; station?: string };
 }
 
-const LINE_IDS: Record<TrainLine, SegmentLineId> = { 'Bogor Line': 'bogor', 'Cikarang Line': 'cikarang' };
+const LINE_IDS: Partial<Record<TrainLine, SegmentLineId>> = { 'Bogor Line': 'bogor', 'Cikarang Line': 'cikarang' };
 const STATION_CODES: Record<string, string> = { Manggarai: 'MRI', Tebet: 'TEB', Sudirman: 'SUD' };
 const LINE_COLORS = new Map(KRL_LINES.map((l) => [l.name, l.color]));
 
@@ -68,7 +68,7 @@ export function mapTrains(
   return stops.flatMap((stop) => {
     if (stop.station !== station || !stop.days.includes(clock.dayType) || stop.prev === null) return [];
     if (clock.minute < stop.prev.minute || clock.minute >= stop.minute) return [];
-    const path = segmentPath(LINE_IDS[stop.line], stop.prev.code, stationCode);
+    const path = segmentPath(LINE_IDS[stop.line] ?? 'bogor', stop.prev.code, stationCode);
     if (!path) return [];
 
     const state = trainState(stop, clock.minute);

@@ -7,6 +7,7 @@ import { StatusBadge } from '../common/StatusBadge';
 import { formatDistance } from '@/lib/utils/geo';
 import { formatTimeAgo } from '@/lib/utils/status';
 import { BottomSheet } from '../common/BottomSheet';
+import { isMockId } from '@/lib/mock/exampleStations';
 
 interface FacilityCardProps {
   facility: FacilityWithStatus;
@@ -24,6 +25,7 @@ export const FacilityCard: React.FC<FacilityCardProps> = ({
   const isWater = facility.type === 'water';
   const Icon = isWater ? Droplet : Zap;
 
+  const isExample = isMockId(facility.id);
   const iconBg = isWater ? 'bg-[#011638] text-white' : 'bg-[#FFD233] text-[#011638]';
 
   return (
@@ -73,7 +75,8 @@ export const FacilityCard: React.FC<FacilityCardProps> = ({
           </span>
         </div>
 
-        {/* Action buttons */}
+        {/* Action buttons; example facilities have no real place to navigate to or report */}
+        {!isExample && (
         <div className="flex items-center gap-2 pt-1">
           {/* Navigate button (Teal #00628C) */}
           <button
@@ -115,6 +118,7 @@ export const FacilityCard: React.FC<FacilityCardProps> = ({
             <span>Lapor</span>
           </a>
         </div>
+        )}
       </article>
 
       {/* Photo Modal */}

@@ -1,5 +1,6 @@
+import { stopsFor } from './allTrains';
 import { formatClock, type ServiceClock } from './clock';
-import { TIMETABLE, type TimetableStop, type TrainLine } from './timetable';
+import type { TimetableStop, TrainLine } from './timetable';
 
 /** How long a train stays on the card as "Tiba sekarang" after its time. */
 export const ARRIVING_WINDOW_MIN = 1;
@@ -17,7 +18,7 @@ export interface TrainState {
 export interface DirectionSlide {
   key: string;
   line: TrainLine;
-  lineCode: 'B' | 'C';
+  lineCode: string;
   direction: string;
   /** null when no train is left in this service day. */
   train: TrainState | null;
@@ -25,7 +26,14 @@ export interface DirectionSlide {
   firstTrainTime: string | null;
 }
 
-const LINE_CODES: Record<TrainLine, 'B' | 'C'> = { 'Bogor Line': 'B', 'Cikarang Line': 'C' };
+const LINE_CODES: Record<TrainLine, string> = {
+  'Bogor Line': 'B',
+  'Cikarang Line': 'C',
+  'Rangkasbitung Line': 'R',
+  'Tangerang Line': 'T',
+  'Tanjung Priok Line': 'TP',
+  'Merak Line': 'LM',
+};
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
 export function trainState(stop: TimetableStop, now: number): TrainState {
@@ -42,7 +50,7 @@ export function trainState(stop: TimetableStop, now: number): TrainState {
 export function directionSlides(
   station: string,
   clock: ServiceClock,
-  stops: TimetableStop[] = TIMETABLE.stops,
+  stops: TimetableStop[] = stopsFor(station),
 ): DirectionSlide[] {
   const groups = new Map<string, TimetableStop[]>();
   for (const s of stops) {

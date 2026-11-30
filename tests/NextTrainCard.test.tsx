@@ -28,7 +28,7 @@ describe('NextTrainCard', () => {
   });
 
   it('renders nothing for a station without timetable', () => {
-    const { container } = render(<NextTrainCard stationName="Juanda" now={NOW} />);
+    const { container } = render(<NextTrainCard stationName="Stasiun Tanpa Jadwal" now={NOW} />);
     expect(container).toBeEmptyDOMElement();
   });
 

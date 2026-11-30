@@ -4,7 +4,13 @@ import timetableJson from './timetable.json';
 // Re-run that script when the timetable changes; do not edit timetable.json by hand.
 
 export type PilotStation = 'Manggarai' | 'Tebet' | 'Sudirman';
-export type TrainLine = 'Bogor Line' | 'Cikarang Line';
+export type TrainLine =
+  | 'Bogor Line'
+  | 'Cikarang Line'
+  | 'Rangkasbitung Line'
+  | 'Tangerang Line'
+  | 'Tanjung Priok Line'
+  | 'Merak Line';
 export type DayType = 'weekday' | 'weekend';
 
 export interface TimetableStop {
@@ -12,7 +18,7 @@ export interface TimetableStop {
   train: string;
   /** Route as printed, e.g. "Dp - Jakk". */
   relasi: string;
-  station: PilotStation;
+  station: string;
   line: TrainLine;
   /** Same labels as supabase/seed/schedules.csv. */
   direction: string;

@@ -24,6 +24,8 @@ import {
 import { FacilityCard } from '@/components/facility/FacilityCard';
 import { ReviewSheet } from '@/components/review/ReviewSheet';
 import { EmptyState } from '@/components/common/EmptyState';
+import { ExampleDataNotice } from '@/components/common/ExampleDataNotice';
+import { isMockId } from '@/lib/mock/exampleStations';
 import { FacilityCardSkeleton } from '@/components/common/LoadingSkeleton';
 import type { SubmitReviewResult } from '@/lib/services/reviewService';
 
@@ -142,6 +144,7 @@ export default function StationDetailPage({ params }: PageProps) {
           <ArrowLeft size={18} />
         </button>
 
+        {!isMockId(stationId) && (
         <button
           onClick={handleToggleFavorite}
           className={`min-touch-target p-2.5 rounded-full border transition-all ${
@@ -153,6 +156,7 @@ export default function StationDetailPage({ params }: PageProps) {
         >
           <Heart size={20} fill={isFavorited ? 'currentColor' : 'none'} />
         </button>
+        )}
       </div>
 
       {/* Station Title & Line Badges */}
@@ -183,6 +187,7 @@ export default function StationDetailPage({ params }: PageProps) {
             <span className="text-slate-400">({reviews.length} ulasan)</span>
           </div>
 
+          {!isMockId(stationId) && (
           <button
             onClick={handleOpenReview}
             className="min-touch-target text-xs font-semibold text-[#00628C] hover:underline flex items-center gap-1"
@@ -190,8 +195,11 @@ export default function StationDetailPage({ params }: PageProps) {
             <PenLine size={13} />
             <span>Tulis Ulasan</span>
           </button>
+          )}
         </div>
       </div>
+
+      {isMockId(stationId) && <ExampleDataNotice />}
 
       <section aria-labelledby="facility-list-heading" className="flex flex-col gap-3">
         <h2 id="facility-list-heading" className="text-xs font-bold text-slate-500 uppercase tracking-wider">
@@ -205,7 +213,7 @@ export default function StationDetailPage({ params }: PageProps) {
       {/* Fixed Bottom Report CTA Button */}
       <div className="fixed bottom-16 left-0 right-0 z-30 flex justify-center px-4 pointer-events-none">
         <div className="w-full max-w-md pointer-events-auto">
-          {facilities[0] && (
+          {facilities[0] && !isMockId(stationId) && (
             <a
               href={`/report/${facilities[0].id}`}
               className="min-touch-target w-full py-3.5 px-4 rounded-2xl bg-[#FFD233] text-[#011638] font-bold text-sm shadow-xl flex items-center justify-center gap-2 hover:bg-[#ffe066] active:scale-98 transition-all border-2 border-white"

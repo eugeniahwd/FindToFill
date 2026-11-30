@@ -1,5 +1,7 @@
 'use client';
 
+import { useToast } from '@/context/ToastContext';
+import { isMockId } from '@/lib/mock/exampleStations';
 import React, { useState, useRef, useEffect } from 'react';
 import {
   Bot,
@@ -57,6 +59,7 @@ function toBotTurn(status: number, response: ChatResponse): ChatTurn {
 }
 
 export default function ChatbotPage() {
+  const { showToast } = useToast();
   const { selectedStation, coords, isStationPickedManually, isFarFromPilotStations, setShowStationPicker } =
     useLocation();
 
@@ -93,6 +96,10 @@ export default function ChatbotPage() {
 
   const handleSendQuickMessage = async (msgId: QuickMessageId, msgText: string) => {
     if (isDisabled) return;
+    if (isMockId(selectedStation.id)) {
+      showToast('Asisten belum tersedia untuk stasiun data contoh.', 'info');
+      return;
+    }
 
     setConversation((prev) => [
       ...prev,

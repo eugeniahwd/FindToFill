@@ -8,6 +8,7 @@ import { QUICK_MESSAGES } from '@/lib/chatbot/quickMessages';
 import type { ChatCard, ChatResponse } from '@/lib/chatbot/contract';
 import type { Station } from '@/lib/types';
 
+jest.mock('@/context/ToastContext', () => ({ useToast: () => ({ showToast: jest.fn() }) }));
 jest.mock('@/context/LocationContext', () => ({ useLocation: jest.fn() }));
 jest.mock('@/lib/services/chatbotService', () => ({
   chatbotService: { ask: jest.fn() },
@@ -30,6 +31,7 @@ function mockLocation(overrides: Partial<ReturnType<typeof useLocation>> = {}) {
     isLocating: false,
     locationError: null,
     stations: [station],
+    allStations: [station],
     detectedStation: station,
     selectedStation: station,
     selectStation: jest.fn(),
@@ -165,7 +167,7 @@ describe('ChatbotPage', () => {
     render(<ChatbotPage />);
 
     expect(screen.getByText('Pilih Stasiun KRL')).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: /Stasiun Manggarai/ }));
+    await userEvent.click(screen.getAllByRole('button', { name: /Stasiun Manggarai/ })[0]);
     expect(location.selectStation).toHaveBeenCalledWith(station);
   });
 
