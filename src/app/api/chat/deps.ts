@@ -9,6 +9,7 @@
  */
 
 import 'server-only';
+import { after } from 'next/server';
 import { ApiError } from '@/lib/api/errors';
 import { chatRateLimitKey, consumeRateLimit, type RateLimitRule } from '@/lib/rate-limit';
 import { logChat } from '@/lib/data/chatLogs';
@@ -94,11 +95,23 @@ function memoryInfra(headers: Headers): Infra {
   };
 }
 
+/**
+ * Writes the chat_logs row after the response is sent (Next.js after()), so the user does not
+ * wait for one more database round trip. Outside a request (tests, scripts) it writes at once.
+ */
+async function deferLog(write: () => Promise<void>): Promise<void> {
+  try {
+    after(write);
+  } catch {
+    await write();
+  }
+}
+
 async function supabaseInfra(headers: Headers, now: Date): Promise<Infra> {
   const admin = createSupabaseAdminClient();
   return {
     rateLimiter: new DatabaseRateLimiter((key, rule) => consumeRateLimit(admin, key, rule)),
-    logger: { log: (entry) => logChat(admin, entry) },
+    logger: { log: (entry) => deferLog(() => logChat(admin, entry)) },
     identity: chatRateLimitKey(headers, await signedInUserId(headers)),
     supabaseProvider: createSupabaseProvider(admin, now),
   };

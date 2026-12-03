@@ -17,6 +17,8 @@ import { buildChatDeps } from './deps';
 // Vercel Hobby allows up to 300 s with Fluid compute (docs checked 2026-11-01).
 // 15 s covers the 10 s hard timeout plus a margin.
 export const maxDuration = 15;
+// Supabase runs in Singapore: running the function there too saves the US-Asia round trips.
+export const preferredRegion = 'sin1';
 
 export async function POST(req: NextRequest): Promise<NextResponse<ChatResponse>> {
   try {

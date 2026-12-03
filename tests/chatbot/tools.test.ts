@@ -63,10 +63,16 @@ describe('get_nearest_facility', () => {
 
   it('returns 3 facilities by default and accepts the limit as a string', async () => {
     const ctx = await context();
-    await run('get_nearest_facility', { station_id: STATION, type: 'any' }, ctx);
+    await run('get_nearest_facility', { station_id: STATION, type: 'water' }, ctx);
     expect(ctx.evidence.outputs.nearest?.facilities).toHaveLength(3);
 
-    await run('get_nearest_facility', { station_id: STATION, type: 'any', limit: '6' }, ctx);
+    await run('get_nearest_facility', { station_id: STATION, type: 'water', limit: '1' }, ctx);
+    expect(ctx.evidence.outputs.nearest?.facilities).toHaveLength(1);
+  });
+
+  it('always lists every facility for "any", so the "X dari Y" count is right', async () => {
+    const ctx = await context();
+    await run('get_nearest_facility', { station_id: STATION, type: 'any', limit: 3 }, ctx);
     expect(ctx.evidence.outputs.nearest?.facilities).toHaveLength(6);
   });
 
